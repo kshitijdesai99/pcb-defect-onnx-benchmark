@@ -1,0 +1,12 @@
+{
+  "fp32_path": "artifacts/pcb_inspect_fp32.onnx",
+  "int8_qop_path": "artifacts/pcb_inspect_int8_qop.onnx",
+  "int8_qdq_path": "artifacts/pcb_inspect_int8_qdq.onnx",
+  "parity_max_abs_diff": 1.6689300537109375e-06,
+  "calibration_tiles": 1500,
+  "sizes_mb": {
+    "fp32": 0.5963,
+    "int8_qop": 0.1796,
+    "int8_qdq": 0.2093
+  }
+}

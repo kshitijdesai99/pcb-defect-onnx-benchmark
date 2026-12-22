@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Dataset & large local checkpoints (reproducible via scripts)
+data/
+artifacts/*.pt
+artifacts/*_prep.onnx
+*.DS_Store

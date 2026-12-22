@@ -1,0 +1,5 @@
+{
+  "cost_optimal": 0.245,
+  "sla_escape_1pct": 0.075,
+  "default_050": 0.5
+}

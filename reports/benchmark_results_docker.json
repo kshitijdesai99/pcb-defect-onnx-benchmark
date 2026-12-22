@@ -1,0 +1,4131 @@
+{
+  "environment": {
+    "platform": "Linux-6.8.0-117-generic-aarch64-with-glibc2.41",
+    "machine": "aarch64",
+    "python": "3.11.18",
+    "onnxruntime": "1.32.0",
+    "cpu_count": 4,
+    "in_docker": true,
+    "intra_op_threads": 4,
+    "mode": "full"
+  },
+  "frozen_thresholds": {
+    "cost_optimal": 0.245,
+    "sla_escape_1pct": 0.075,
+    "default_050": 0.5
+  },
+  "comparison": {
+    "fp32": {
+      "model_size_mb": 0.5963,
+      "size_reduction_x": 1.0,
+      "latency_p50_ms": 0.1803,
+      "latency_p95_ms": 0.1957,
+      "latency_p99_ms": 0.2257,
+      "latency_speedup_x": 1.0,
+      "single_thread_p50_ms": 0.4248,
+      "single_thread_speedup_x": 1.0,
+      "throughput_tiles_s": 8116.5,
+      "throughput_boards_s": 81.17,
+      "throughput_gain_x": 1.0,
+      "peak_rss_mb": 196.46,
+      "clean_escape_rate_pct": 1.347,
+      "clean_overkill_rate_pct": 3.24,
+      "delta_escape_pp": 0.0,
+      "delta_overkill_pp": 0.0,
+      "clean_sla_escape_pct": 0.866,
+      "clean_sla_overkill_pct": 7.879,
+      "clean_roc_auc": 0.99431,
+      "clean_pr_auc": 0.95171,
+      "clean_accuracy_pct": 97.466,
+      "clean_defect_macro_f1": 0.7863,
+      "delta_defect_macro_f1": 0.0,
+      "stress_escape_rate_pct": 1.463,
+      "stress_overkill_rate_pct": 4.134,
+      "stress_defect_macro_f1": 0.781
+    },
+    "int8_qop": {
+      "model_size_mb": 0.1796,
+      "size_reduction_x": 3.32,
+      "latency_p50_ms": 0.1056,
+      "latency_p95_ms": 0.1319,
+      "latency_p99_ms": 0.1428,
+      "latency_speedup_x": 1.71,
+      "single_thread_p50_ms": 0.179,
+      "single_thread_speedup_x": 2.37,
+      "throughput_tiles_s": 14972.0,
+      "throughput_boards_s": 149.72,
+      "throughput_gain_x": 1.84,
+      "peak_rss_mb": 160.58,
+      "clean_escape_rate_pct": 1.38,
+      "clean_overkill_rate_pct": 3.289,
+      "delta_escape_pp": 0.032,
+      "delta_overkill_pp": 0.049,
+      "clean_sla_escape_pct": 0.802,
+      "clean_sla_overkill_pct": 8.054,
+      "clean_roc_auc": 0.99407,
+      "clean_pr_auc": 0.95157,
+      "clean_accuracy_pct": 97.474,
+      "clean_defect_macro_f1": 0.7874,
+      "delta_defect_macro_f1": 0.0011,
+      "stress_escape_rate_pct": 1.463,
+      "stress_overkill_rate_pct": 4.113,
+      "stress_defect_macro_f1": 0.7748
+    },
+    "int8_qdq": {
+      "model_size_mb": 0.2093,
+      "size_reduction_x": 2.85,
+      "latency_p50_ms": 0.0886,
+      "latency_p95_ms": 0.1261,
+      "latency_p99_ms": 0.1528,
+      "latency_speedup_x": 2.03,
+      "single_thread_p50_ms": 0.1809,
+      "single_thread_speedup_x": 2.35,
+      "throughput_tiles_s": 14635.5,
+      "throughput_boards_s": 146.35,
+      "throughput_gain_x": 1.8,
+      "peak_rss_mb": 160.98,
+      "clean_escape_rate_pct": 1.38,
+      "clean_overkill_rate_pct": 3.289,
+      "delta_escape_pp": 0.032,
+      "delta_overkill_pp": 0.049,
+      "clean_sla_escape_pct": 0.802,
+      "clean_sla_overkill_pct": 8.054,
+      "clean_roc_auc": 0.99407,
+      "clean_pr_auc": 0.95157,
+      "clean_accuracy_pct": 97.474,
+      "clean_defect_macro_f1": 0.7874,
+      "delta_defect_macro_f1": 0.0011,
+      "stress_escape_rate_pct": 1.463,
+      "stress_overkill_rate_pct": 4.113,
+      "stress_defect_macro_f1": 0.7748
+    }
+  },
+  "perf_multi_thread": {
+    "fp32": {
+      "model_path": "artifacts/pcb_inspect_fp32.onnx",
+      "model_size_mb": 0.5963,
+      "latency_ms_mean": 0.1769,
+      "latency_ms_p50": 0.1803,
+      "latency_ms_p95": 0.1957,
+      "latency_ms_p99": 0.2257,
+      "throughput_tiles_per_sec": 8116.5,
+      "throughput_boards_per_sec": 81.17,
+      "rss_delta_mb": 59.61,
+      "peak_rss_mb": 196.46,
+      "intra_op_threads": 4
+    },
+    "int8_qop": {
+      "model_path": "artifacts/pcb_inspect_int8_qop.onnx",
+      "model_size_mb": 0.1796,
+      "latency_ms_mean": 0.1043,
+      "latency_ms_p50": 0.1056,
+      "latency_ms_p95": 0.1319,
+      "latency_ms_p99": 0.1428,
+      "throughput_tiles_per_sec": 14972.0,
+      "throughput_boards_per_sec": 149.72,
+      "rss_delta_mb": 23.79,
+      "peak_rss_mb": 160.58,
+      "intra_op_threads": 4
+    },
+    "int8_qdq": {
+      "model_path": "artifacts/pcb_inspect_int8_qdq.onnx",
+      "model_size_mb": 0.2093,
+      "latency_ms_mean": 0.0976,
+      "latency_ms_p50": 0.0886,
+      "latency_ms_p95": 0.1261,
+      "latency_ms_p99": 0.1528,
+      "throughput_tiles_per_sec": 14635.5,
+      "throughput_boards_per_sec": 146.35,
+      "rss_delta_mb": 24.16,
+      "peak_rss_mb": 160.98,
+      "intra_op_threads": 4
+    }
+  },
+  "perf_single_thread": {
+    "fp32": {
+      "model_path": "artifacts/pcb_inspect_fp32.onnx",
+      "model_size_mb": 0.5963,
+      "latency_ms_mean": 0.4259,
+      "latency_ms_p50": 0.4248,
+      "latency_ms_p95": 0.4351,
+      "latency_ms_p99": 0.4597,
+      "throughput_tiles_per_sec": 2333.6,
+      "throughput_boards_per_sec": 23.34,
+      "rss_delta_mb": 59.14,
+      "peak_rss_mb": 196.2,
+      "intra_op_threads": 1
+    },
+    "int8_qop": {
+      "model_path": "artifacts/pcb_inspect_int8_qop.onnx",
+      "model_size_mb": 0.1796,
+      "latency_ms_mean": 0.1804,
+      "latency_ms_p50": 0.179,
+      "latency_ms_p95": 0.1863,
+      "latency_ms_p99": 0.1929,
+      "throughput_tiles_per_sec": 6096.0,
+      "throughput_boards_per_sec": 60.96,
+      "rss_delta_mb": 23.55,
+      "peak_rss_mb": 160.57,
+      "intra_op_threads": 1
+    },
+    "int8_qdq": {
+      "model_path": "artifacts/pcb_inspect_int8_qdq.onnx",
+      "model_size_mb": 0.2093,
+      "latency_ms_mean": 0.1821,
+      "latency_ms_p50": 0.1809,
+      "latency_ms_p95": 0.1892,
+      "latency_ms_p99": 0.2098,
+      "throughput_tiles_per_sec": 6093.0,
+      "throughput_boards_per_sec": 60.93,
+      "rss_delta_mb": 23.95,
+      "peak_rss_mb": 160.96,
+      "intra_op_threads": 1
+    }
+  },
+  "eval_clean": {
+    "fp32": {
+      "n_tiles": 50000,
+      "n_defective_tiles": 3117,
+      "n_ok_tiles": 46883,
+      "roc_auc": 0.994306905104579,
+      "pr_auc": 0.9517116568120895,
+      "accuracy": 0.97466,
+      "macro_f1_all": 0.8153255643548613,
+      "defect_macro_f1": 0.7863394933036636,
+      "operating_points": {
+        "cost_optimal": {
+          "threshold": 0.245,
+          "tp": 3075,
+          "fp": 1519,
+          "tn": 45364,
+          "fn": 42,
+          "escape_rate": 0.013474494706448507,
+          "overkill_rate": 0.0323998037668238,
+          "defect_recall": 0.9865255052935515,
+          "defect_precision": 0.6693513278188942,
+          "binary_f1": 0.797561924523408,
+          "expected_cost": 47.18
+        },
+        "sla_escape_1pct": {
+          "threshold": 0.075,
+          "tp": 3090,
+          "fp": 3694,
+          "tn": 43189,
+          "fn": 27,
+          "escape_rate": 0.008662175168431183,
+          "overkill_rate": 0.0787918861847578,
+          "defect_recall": 0.9913378248315688,
+          "defect_precision": 0.45548349056603776,
+          "binary_f1": 0.6241793758206242,
+          "expected_cost": 84.68
+        },
+        "default_050": {
+          "threshold": 0.5,
+          "tp": 3036,
+          "fp": 1028,
+          "tn": 45855,
+          "fn": 81,
+          "escape_rate": 0.02598652550529355,
+          "overkill_rate": 0.021926924471556853,
+          "defect_recall": 0.9740134744947064,
+          "defect_precision": 0.7470472440944882,
+          "binary_f1": 0.8455646845843197,
+          "expected_cost": 52.96
+        }
+      },
+      "per_class": {
+        "ok": {
+          "precision": 0.9979596709426755,
+          "recall": 0.9806752980824606,
+          "f1": 0.9892419906620479,
+          "support": 46883
+        },
+        "open": {
+          "precision": 0.7917261055634808,
+          "recall": 0.8499234303215927,
+          "f1": 0.8197932053175776,
+          "support": 653
+        },
+        "short": {
+          "precision": 0.706081081081081,
+          "recall": 0.88,
+          "f1": 0.7835051546391752,
+          "support": 475
+        },
+        "mousebite": {
+          "precision": 0.5722748815165877,
+          "recall": 0.8298969072164949,
+          "f1": 0.6774193548387096,
+          "support": 582
+        },
+        "spur": {
+          "precision": 0.699825479930192,
+          "recall": 0.8354166666666667,
+          "f1": 0.761633428300095,
+          "support": 480
+        },
+        "copper": {
+          "precision": 0.7397708674304418,
+          "recall": 0.9804772234273319,
+          "f1": 0.8432835820895522,
+          "support": 461
+        },
+        "pin-hole": {
+          "precision": 0.7351973684210527,
+          "recall": 0.9592274678111588,
+          "f1": 0.8324022346368715,
+          "support": 466
+        }
+      },
+      "confusion_matrix": [
+        [
+          45977,
+          104,
+          155,
+          271,
+          139,
+          124,
+          113
+        ],
+        [
+          14,
+          555,
+          1,
+          75,
+          1,
+          1,
+          6
+        ],
+        [
+          21,
+          3,
+          418,
+          2,
+          27,
+          4,
+          0
+        ],
+        [
+          17,
+          34,
+          2,
+          483,
+          2,
+          2,
+          42
+        ],
+        [
+          29,
+          2,
+          16,
+          4,
+          401,
+          28,
+          0
+        ],
+        [
+          5,
+          1,
+          0,
+          0,
+          3,
+          452,
+          0
+        ],
+        [
+          8,
+          2,
+          0,
+          9,
+          0,
+          0,
+          447
+        ]
+      ],
+      "pareto_curve": [
+        {
+          "threshold": 0.0001,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00011937766417144369,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00014251026703029977,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00017012542798525892,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0002030917620904735,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00024244620170823283,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0002894266124716752,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0003455107294592218,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0004124626382901352,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0004923882631706741,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0005878016072274912,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.000701703828670383,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0008376776400682924,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.001,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.001193776641714437,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0014251026703029992,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0017012542798525892,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.002030917620904735,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0024244620170823282,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0028942661247167516,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.003455107294592218,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.004124626382901352,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.004923882631706742,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0058780160722749115,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00701703828670383,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.008376776400682925,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.01,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.01193776641714437,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.014251026703029992,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.017012542798525893,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.9999786703069343
+        },
+        {
+          "threshold": 0.020309176209047368,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.9999146812277371
+        },
+        {
+          "threshold": 0.024244620170823284,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.998720218416057
+        },
+        {
+          "threshold": 0.028942661247167517,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.9857944244182326
+        },
+        {
+          "threshold": 0.03455107294592222,
+          "escape_rate": 0.0012832852101379532,
+          "overkill_rate": 0.8453810549666191
+        },
+        {
+          "threshold": 0.04124626382901352,
+          "escape_rate": 0.0025665704202759063,
+          "overkill_rate": 0.34923106456498093
+        },
+        {
+          "threshold": 0.04923882631706741,
+          "escape_rate": 0.005453962143086301,
+          "overkill_rate": 0.1818569630783013
+        },
+        {
+          "threshold": 0.05878016072274912,
+          "escape_rate": 0.006737247353224254,
+          "overkill_rate": 0.11532965040633066
+        },
+        {
+          "threshold": 0.07017038286703829,
+          "escape_rate": 0.008020532563362208,
+          "overkill_rate": 0.08625727875775868
+        },
+        {
+          "threshold": 0.08376776400682924,
+          "escape_rate": 0.008982996470965673,
+          "overkill_rate": 0.0697694260179596
+        },
+        {
+          "threshold": 0.1,
+          "escape_rate": 0.009945460378569138,
+          "overkill_rate": 0.058933941940575475
+        },
+        {
+          "threshold": 0.11508474576271187,
+          "escape_rate": 0.010266281681103625,
+          "overkill_rate": 0.05193780261502037
+        },
+        {
+          "threshold": 0.13016949152542373,
+          "escape_rate": 0.010587102983638113,
+          "overkill_rate": 0.047437237378154126
+        },
+        {
+          "threshold": 0.1452542372881356,
+          "escape_rate": 0.01122874558870709,
+          "overkill_rate": 0.04417379433909946
+        },
+        {
+          "threshold": 0.16033898305084746,
+          "escape_rate": 0.01122874558870709,
+          "overkill_rate": 0.04118763730989911
+        },
+        {
+          "threshold": 0.17542372881355933,
+          "escape_rate": 0.011870388193776067,
+          "overkill_rate": 0.03894801953799885
+        },
+        {
+          "threshold": 0.19050847457627118,
+          "escape_rate": 0.012191209496310555,
+          "overkill_rate": 0.03717765501354436
+        },
+        {
+          "threshold": 0.20559322033898306,
+          "escape_rate": 0.01315367340391402,
+          "overkill_rate": 0.035428620182155576
+        },
+        {
+          "threshold": 0.22067796610169493,
+          "escape_rate": 0.013474494706448507,
+          "overkill_rate": 0.03427681675660687
+        },
+        {
+          "threshold": 0.23576271186440678,
+          "escape_rate": 0.013474494706448507,
+          "overkill_rate": 0.03301836486572958
+        },
+        {
+          "threshold": 0.2508474576271187,
+          "escape_rate": 0.013474494706448507,
+          "overkill_rate": 0.03210118806390376
+        },
+        {
+          "threshold": 0.2659322033898305,
+          "escape_rate": 0.014757779916586462,
+          "overkill_rate": 0.031141351875946504
+        },
+        {
+          "threshold": 0.2810169491525424,
+          "escape_rate": 0.014757779916586462,
+          "overkill_rate": 0.03039481261864642
+        },
+        {
+          "threshold": 0.29610169491525423,
+          "escape_rate": 0.015720243824189926,
+          "overkill_rate": 0.02971226244054348
+        },
+        {
+          "threshold": 0.3111864406779661,
+          "escape_rate": 0.017324350336862367,
+          "overkill_rate": 0.029008382569374828
+        },
+        {
+          "threshold": 0.326271186440678,
+          "escape_rate": 0.017965992941931345,
+          "overkill_rate": 0.02832583239127189
+        },
+        {
+          "threshold": 0.34135593220338983,
+          "escape_rate": 0.01828681424446583,
+          "overkill_rate": 0.027749930678497535
+        },
+        {
+          "threshold": 0.3564406779661017,
+          "escape_rate": 0.019570099454603786,
+          "overkill_rate": 0.027152699272657465
+        },
+        {
+          "threshold": 0.3715254237288136,
+          "escape_rate": 0.019570099454603786,
+          "overkill_rate": 0.026427489708423096
+        },
+        {
+          "threshold": 0.3866101694915254,
+          "escape_rate": 0.02085338466474174,
+          "overkill_rate": 0.025744939530320157
+        },
+        {
+          "threshold": 0.4016949152542373,
+          "escape_rate": 0.023099133782483156,
+          "overkill_rate": 0.02512637843141437
+        },
+        {
+          "threshold": 0.4167796610169492,
+          "escape_rate": 0.023099133782483156,
+          "overkill_rate": 0.02461446579783717
+        },
+        {
+          "threshold": 0.431864406779661,
+          "escape_rate": 0.023740776387552134,
+          "overkill_rate": 0.023910585926668514
+        },
+        {
+          "threshold": 0.4469491525423729,
+          "escape_rate": 0.02438241899262111,
+          "overkill_rate": 0.02348399206535418
+        },
+        {
+          "threshold": 0.4620338983050848,
+          "escape_rate": 0.025344882900224575,
+          "overkill_rate": 0.022972079431776978
+        },
+        {
+          "threshold": 0.4771186440677966,
+          "escape_rate": 0.02598652550529355,
+          "overkill_rate": 0.02263080434272551
+        },
+        {
+          "threshold": 0.4922033898305085,
+          "escape_rate": 0.02598652550529355,
+          "overkill_rate": 0.022246869867542606
+        },
+        {
+          "threshold": 0.5072881355932204,
+          "escape_rate": 0.02598652550529355,
+          "overkill_rate": 0.021734957233965402
+        },
+        {
+          "threshold": 0.5223728813559322,
+          "escape_rate": 0.02598652550529355,
+          "overkill_rate": 0.021308363372651067
+        },
+        {
+          "threshold": 0.5374576271186441,
+          "escape_rate": 0.026948989412897015,
+          "overkill_rate": 0.020924428897468164
+        },
+        {
+          "threshold": 0.5525423728813559,
+          "escape_rate": 0.02823227462303497,
+          "overkill_rate": 0.020711131966810997
+        },
+        {
+          "threshold": 0.5676271186440678,
+          "escape_rate": 0.029194738530638434,
+          "overkill_rate": 0.020412516263890963
+        },
+        {
+          "threshold": 0.5827118644067797,
+          "escape_rate": 0.029515559833172923,
+          "overkill_rate": 0.019921933323379475
+        },
+        {
+          "threshold": 0.5977966101694915,
+          "escape_rate": 0.030478023740776388,
+          "overkill_rate": 0.01943135038286799
+        },
+        {
+          "threshold": 0.6128813559322034,
+          "escape_rate": 0.030798845043310877,
+          "overkill_rate": 0.01898342682848794
+        },
+        {
+          "threshold": 0.6279661016949152,
+          "escape_rate": 0.03144048764837985,
+          "overkill_rate": 0.01845018450184502
+        },
+        {
+          "threshold": 0.6430508474576271,
+          "escape_rate": 0.03336541546358678,
+          "overkill_rate": 0.0177889640168078
+        },
+        {
+          "threshold": 0.658135593220339,
+          "escape_rate": 0.03496952197625922,
+          "overkill_rate": 0.017469018620822046
+        },
+        {
+          "threshold": 0.6732203389830508,
+          "escape_rate": 0.03593198588386269,
+          "overkill_rate": 0.017085084145639143
+        },
+        {
+          "threshold": 0.6883050847457627,
+          "escape_rate": 0.03785691369906962,
+          "overkill_rate": 0.016487852739799073
+        },
+        {
+          "threshold": 0.7033898305084746,
+          "escape_rate": 0.03881937760667308,
+          "overkill_rate": 0.016039929185419022
+        },
+        {
+          "threshold": 0.7184745762711864,
+          "escape_rate": 0.0410651267244145,
+          "overkill_rate": 0.015506686858776103
+        },
+        {
+          "threshold": 0.7335593220338983,
+          "escape_rate": 0.04299005453962143,
+          "overkill_rate": 0.015101422690527484
+        },
+        {
+          "threshold": 0.7486440677966102,
+          "escape_rate": 0.04555662495989734,
+          "overkill_rate": 0.014568180363884563
+        },
+        {
+          "threshold": 0.763728813559322,
+          "escape_rate": 0.04683991017003529,
+          "overkill_rate": 0.014120256809504511
+        },
+        {
+          "threshold": 0.7788135593220339,
+          "escape_rate": 0.04876483798524222,
+          "overkill_rate": 0.013565684789795874
+        },
+        {
+          "threshold": 0.7938983050847457,
+          "escape_rate": 0.05133140840551813,
+          "overkill_rate": 0.013096431542350106
+        },
+        {
+          "threshold": 0.8089830508474576,
+          "escape_rate": 0.05550208533846648,
+          "overkill_rate": 0.012819145532495788
+        },
+        {
+          "threshold": 0.8240677966101695,
+          "escape_rate": 0.06191851138915624,
+          "overkill_rate": 0.012392551671181452
+        },
+        {
+          "threshold": 0.8391525423728813,
+          "escape_rate": 0.068334937439846,
+          "overkill_rate": 0.011816649958407099
+        },
+        {
+          "threshold": 0.8542372881355932,
+          "escape_rate": 0.07314725697786333,
+          "overkill_rate": 0.011048781008041294
+        },
+        {
+          "threshold": 0.8693220338983051,
+          "escape_rate": 0.0795636830285531,
+          "overkill_rate": 0.01008894482008404
+        },
+        {
+          "threshold": 0.8844067796610169,
+          "escape_rate": 0.08726339428938082,
+          "overkill_rate": 0.009299746176652518
+        },
+        {
+          "threshold": 0.8994915254237288,
+          "escape_rate": 0.09785049727301892,
+          "overkill_rate": 0.00848921784015528
+        },
+        {
+          "threshold": 0.9145762711864407,
+          "escape_rate": 0.11132499197946744,
+          "overkill_rate": 0.007572041038329458
+        },
+        {
+          "threshold": 0.9296610169491525,
+          "escape_rate": 0.12961180622393326,
+          "overkill_rate": 0.006782842394897937
+        },
+        {
+          "threshold": 0.9447457627118644,
+          "escape_rate": 0.15944818735964067,
+          "overkill_rate": 0.00543907173175778
+        },
+        {
+          "threshold": 0.9598305084745763,
+          "escape_rate": 0.19890920757138275,
+          "overkill_rate": 0.004265938613143357
+        },
+        {
+          "threshold": 0.9749152542372881,
+          "escape_rate": 0.26692332370869426,
+          "overkill_rate": 0.0027088710193460316
+        },
+        {
+          "threshold": 0.99,
+          "escape_rate": 0.4619826756496631,
+          "overkill_rate": 0.0006612204850372204
+        }
+      ]
+    },
+    "int8_qop": {
+      "n_tiles": 50000,
+      "n_defective_tiles": 3117,
+      "n_ok_tiles": 46883,
+      "roc_auc": 0.9940693701973933,
+      "pr_auc": 0.9515712103728088,
+      "accuracy": 0.97474,
+      "macro_f1_all": 0.8162598126733317,
+      "defect_macro_f1": 0.7874311075280299,
+      "operating_points": {
+        "cost_optimal": {
+          "threshold": 0.245,
+          "tp": 3074,
+          "fp": 1542,
+          "tn": 45341,
+          "fn": 43,
+          "escape_rate": 0.013795316008982997,
+          "overkill_rate": 0.03289038670733528,
+          "defect_recall": 0.986204683991017,
+          "defect_precision": 0.665944540727903,
+          "binary_f1": 0.7950342687184793,
+          "expected_cost": 48.04
+        },
+        "sla_escape_1pct": {
+          "threshold": 0.075,
+          "tp": 3092,
+          "fp": 3776,
+          "tn": 43107,
+          "fn": 25,
+          "escape_rate": 0.008020532563362208,
+          "overkill_rate": 0.08054092101614657,
+          "defect_recall": 0.9919794674366378,
+          "defect_precision": 0.45020384391380314,
+          "binary_f1": 0.6193289934902353,
+          "expected_cost": 85.52
+        },
+        "default_050": {
+          "threshold": 0.5,
+          "tp": 3036,
+          "fp": 1041,
+          "tn": 45842,
+          "fn": 81,
+          "escape_rate": 0.02598652550529355,
+          "overkill_rate": 0.022204210481411173,
+          "defect_recall": 0.9740134744947064,
+          "defect_precision": 0.7446651949963208,
+          "binary_f1": 0.8440366972477065,
+          "expected_cost": 53.22
+        }
+      },
+      "per_class": {
+        "ok": {
+          "precision": 0.9978731715786275,
+          "recall": 0.9807392871616577,
+          "f1": 0.9892320435451426,
+          "support": 46883
+        },
+        "open": {
+          "precision": 0.7936962750716332,
+          "recall": 0.8483920367534457,
+          "f1": 0.8201332346410066,
+          "support": 653
+        },
+        "short": {
+          "precision": 0.7048903878583473,
+          "recall": 0.88,
+          "f1": 0.7827715355805244,
+          "support": 475
+        },
+        "mousebite": {
+          "precision": 0.5731132075471698,
+          "recall": 0.8350515463917526,
+          "f1": 0.6797202797202797,
+          "support": 582
+        },
+        "spur": {
+          "precision": 0.7104795737122558,
+          "recall": 0.8333333333333334,
+          "f1": 0.7670182166826462,
+          "support": 480
+        },
+        "copper": {
+          "precision": 0.7422003284072249,
+          "recall": 0.9804772234273319,
+          "f1": 0.8448598130841122,
+          "support": 461
+        },
+        "pin-hole": {
+          "precision": 0.7315875613747954,
+          "recall": 0.9592274678111588,
+          "f1": 0.83008356545961,
+          "support": 466
+        }
+      },
+      "confusion_matrix": [
+        [
+          45980,
+          103,
+          155,
+          273,
+          132,
+          123,
+          117
+        ],
+        [
+          16,
+          554,
+          1,
+          74,
+          1,
+          1,
+          6
+        ],
+        [
+          24,
+          3,
+          418,
+          2,
+          24,
+          4,
+          0
+        ],
+        [
+          16,
+          33,
+          1,
+          486,
+          3,
+          2,
+          41
+        ],
+        [
+          29,
+          2,
+          18,
+          4,
+          400,
+          27,
+          0
+        ],
+        [
+          5,
+          1,
+          0,
+          0,
+          3,
+          452,
+          0
+        ],
+        [
+          8,
+          2,
+          0,
+          9,
+          0,
+          0,
+          447
+        ]
+      ],
+      "pareto_curve": [
+        {
+          "threshold": 0.0001,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00011937766417144369,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00014251026703029977,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00017012542798525892,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0002030917620904735,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00024244620170823283,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0002894266124716752,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0003455107294592218,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0004124626382901352,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0004923882631706741,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0005878016072274912,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.000701703828670383,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0008376776400682924,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.001,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.001193776641714437,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0014251026703029992,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0017012542798525892,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.002030917620904735,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0024244620170823282,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0028942661247167516,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.003455107294592218,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.004124626382901352,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.004923882631706742,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0058780160722749115,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00701703828670383,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.008376776400682925,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.01,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.01193776641714437,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.014251026703029992,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.017012542798525893,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.9999786703069343
+        },
+        {
+          "threshold": 0.020309176209047368,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.9999146812277371
+        },
+        {
+          "threshold": 0.024244620170823284,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.9989548450397798
+        },
+        {
+          "threshold": 0.028942661247167517,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.987116865388307
+        },
+        {
+          "threshold": 0.03455107294592222,
+          "escape_rate": 0.0009624639076034649,
+          "overkill_rate": 0.9030992044024486
+        },
+        {
+          "threshold": 0.04124626382901352,
+          "escape_rate": 0.0025665704202759063,
+          "overkill_rate": 0.6517714310091077
+        },
+        {
+          "threshold": 0.04923882631706741,
+          "escape_rate": 0.004812319538017324,
+          "overkill_rate": 0.19465477891773136
+        },
+        {
+          "threshold": 0.05878016072274912,
+          "escape_rate": 0.007378889958293231,
+          "overkill_rate": 0.1197235671778683
+        },
+        {
+          "threshold": 0.07017038286703829,
+          "escape_rate": 0.007699711260827719,
+          "overkill_rate": 0.08851822622272465
+        },
+        {
+          "threshold": 0.08376776400682924,
+          "escape_rate": 0.008341353865896696,
+          "overkill_rate": 0.07081458097817972
+        },
+        {
+          "threshold": 0.1,
+          "escape_rate": 0.00930381777350016,
+          "overkill_rate": 0.05942452488108696
+        },
+        {
+          "threshold": 0.11508474576271187,
+          "escape_rate": 0.009945460378569138,
+          "overkill_rate": 0.05332423266429196
+        },
+        {
+          "threshold": 0.13016949152542373,
+          "escape_rate": 0.010587102983638113,
+          "overkill_rate": 0.04835441417997995
+        },
+        {
+          "threshold": 0.1452542372881356,
+          "escape_rate": 0.011549566891241578,
+          "overkill_rate": 0.04442975065588806
+        },
+        {
+          "threshold": 0.16033898305084746,
+          "escape_rate": 0.011870388193776067,
+          "overkill_rate": 0.0419341765671992
+        },
+        {
+          "threshold": 0.17542372881355933,
+          "escape_rate": 0.011870388193776067,
+          "overkill_rate": 0.039353283706247466
+        },
+        {
+          "threshold": 0.19050847457627118,
+          "escape_rate": 0.012191209496310555,
+          "overkill_rate": 0.03749760040953011
+        },
+        {
+          "threshold": 0.20559322033898306,
+          "escape_rate": 0.012512030798845043,
+          "overkill_rate": 0.036047181281061366
+        },
+        {
+          "threshold": 0.22067796610169493,
+          "escape_rate": 0.013474494706448507,
+          "overkill_rate": 0.03461809184565834
+        },
+        {
+          "threshold": 0.23576271186440678,
+          "escape_rate": 0.013795316008982997,
+          "overkill_rate": 0.03350894780624107
+        },
+        {
+          "threshold": 0.2508474576271187,
+          "escape_rate": 0.013795316008982997,
+          "overkill_rate": 0.03257044131134953
+        },
+        {
+          "threshold": 0.2659322033898305,
+          "escape_rate": 0.013795316008982997,
+          "overkill_rate": 0.03171725358872086
+        },
+        {
+          "threshold": 0.2810169491525424,
+          "escape_rate": 0.013795316008982997,
+          "overkill_rate": 0.0307574174007636
+        },
+        {
+          "threshold": 0.29610169491525423,
+          "escape_rate": 0.015720243824189926,
+          "overkill_rate": 0.03005353752959495
+        },
+        {
+          "threshold": 0.3111864406779661,
+          "escape_rate": 0.01700352903432788,
+          "overkill_rate": 0.029349657658426294
+        },
+        {
+          "threshold": 0.326271186440678,
+          "escape_rate": 0.017965992941931345,
+          "overkill_rate": 0.028496469935797623
+        },
+        {
+          "threshold": 0.34135593220338983,
+          "escape_rate": 0.01860763554700032,
+          "overkill_rate": 0.027899238529957553
+        },
+        {
+          "threshold": 0.3564406779661017,
+          "escape_rate": 0.019249278152069296,
+          "overkill_rate": 0.027216688351854618
+        },
+        {
+          "threshold": 0.3715254237288136,
+          "escape_rate": 0.02021174205967276,
+          "overkill_rate": 0.026512808480685962
+        },
+        {
+          "threshold": 0.3866101694915254,
+          "escape_rate": 0.02021174205967276,
+          "overkill_rate": 0.025680950451123008
+        },
+        {
+          "threshold": 0.4016949152542373,
+          "escape_rate": 0.02213666987487969,
+          "overkill_rate": 0.025254356589808673
+        },
+        {
+          "threshold": 0.4167796610169492,
+          "escape_rate": 0.023419955085017645,
+          "overkill_rate": 0.024635795490902886
+        },
+        {
+          "threshold": 0.431864406779661,
+          "escape_rate": 0.02438241899262111,
+          "overkill_rate": 0.024166542243457118
+        },
+        {
+          "threshold": 0.4469491525423729,
+          "escape_rate": 0.02438241899262111,
+          "overkill_rate": 0.02354798114455133
+        },
+        {
+          "threshold": 0.4620338983050848,
+          "escape_rate": 0.0247032402951556,
+          "overkill_rate": 0.023121387283236993
+        },
+        {
+          "threshold": 0.4771186440677966,
+          "escape_rate": 0.025344882900224575,
+          "overkill_rate": 0.022801441887251243
+        },
+        {
+          "threshold": 0.4922033898305085,
+          "escape_rate": 0.025665704202759064,
+          "overkill_rate": 0.022310858946739755
+        },
+        {
+          "threshold": 0.5072881355932204,
+          "escape_rate": 0.02598652550529355,
+          "overkill_rate": 0.021926924471556853
+        },
+        {
+          "threshold": 0.5223728813559322,
+          "escape_rate": 0.02630734680782804,
+          "overkill_rate": 0.02137235245184822
+        },
+        {
+          "threshold": 0.5374576271186441,
+          "escape_rate": 0.026948989412897015,
+          "overkill_rate": 0.021073736748928183
+        },
+        {
+          "threshold": 0.5525423728813559,
+          "escape_rate": 0.027590632017965994,
+          "overkill_rate": 0.02062581319454813
+        },
+        {
+          "threshold": 0.5676271186440678,
+          "escape_rate": 0.02855309592556946,
+          "overkill_rate": 0.020305867798562378
+        },
+        {
+          "threshold": 0.5827118644067797,
+          "escape_rate": 0.029515559833172923,
+          "overkill_rate": 0.020007252095642344
+        },
+        {
+          "threshold": 0.5977966101694915,
+          "escape_rate": 0.0301572024382419,
+          "overkill_rate": 0.019623317620459442
+        },
+        {
+          "threshold": 0.6128813559322034,
+          "escape_rate": 0.03176130895091434,
+          "overkill_rate": 0.01909007529381652
+        },
+        {
+          "threshold": 0.6279661016949152,
+          "escape_rate": 0.03208213025344883,
+          "overkill_rate": 0.01870614081863362
+        },
+        {
+          "threshold": 0.6430508474576271,
+          "escape_rate": 0.03304459416105229,
+          "overkill_rate": 0.018300876650385
+        },
+        {
+          "threshold": 0.658135593220339,
+          "escape_rate": 0.03464870067372473,
+          "overkill_rate": 0.01785295309600495
+        },
+        {
+          "threshold": 0.6732203389830508,
+          "escape_rate": 0.036252807186397173,
+          "overkill_rate": 0.017277051383230595
+        },
+        {
+          "threshold": 0.6883050847457627,
+          "escape_rate": 0.0381777350016041,
+          "overkill_rate": 0.016722479363521957
+        },
+        {
+          "threshold": 0.7033898305084746,
+          "escape_rate": 0.03978184151427655,
+          "overkill_rate": 0.016061258878484738
+        },
+        {
+          "threshold": 0.7184745762711864,
+          "escape_rate": 0.04074430542188001,
+          "overkill_rate": 0.015634665017170403
+        },
+        {
+          "threshold": 0.7335593220338983,
+          "escape_rate": 0.04234841193455245,
+          "overkill_rate": 0.015208071155856068
+        },
+        {
+          "threshold": 0.7486440677966102,
+          "escape_rate": 0.04427333974975938,
+          "overkill_rate": 0.014760147601476014
+        },
+        {
+          "threshold": 0.763728813559322,
+          "escape_rate": 0.04683991017003529,
+          "overkill_rate": 0.014290894354030246
+        },
+        {
+          "threshold": 0.7788135593220339,
+          "escape_rate": 0.04908565928777671,
+          "overkill_rate": 0.013672333255124458
+        },
+        {
+          "threshold": 0.7938983050847457,
+          "escape_rate": 0.05261469361565608,
+          "overkill_rate": 0.01326706908687584
+        },
+        {
+          "threshold": 0.8089830508474576,
+          "escape_rate": 0.05582290664100096,
+          "overkill_rate": 0.01286180491862722
+        },
+        {
+          "threshold": 0.8240677966101695,
+          "escape_rate": 0.0603144048764838,
+          "overkill_rate": 0.012392551671181452
+        },
+        {
+          "threshold": 0.8391525423728813,
+          "escape_rate": 0.06769329483477703,
+          "overkill_rate": 0.01188063903760425
+        },
+        {
+          "threshold": 0.8542372881355932,
+          "escape_rate": 0.07282643567532884,
+          "overkill_rate": 0.011198088859501312
+        },
+        {
+          "threshold": 0.8693220338983051,
+          "escape_rate": 0.07795957651588066,
+          "overkill_rate": 0.010302241750741207
+        },
+        {
+          "threshold": 0.8844067796610169,
+          "escape_rate": 0.08533846647417388,
+          "overkill_rate": 0.009449054028112535
+        },
+        {
+          "threshold": 0.8994915254237288,
+          "escape_rate": 0.09817131857555342,
+          "overkill_rate": 0.008595866305483865
+        },
+        {
+          "threshold": 0.9145762711864407,
+          "escape_rate": 0.11132499197946744,
+          "overkill_rate": 0.007572041038329458
+        },
+        {
+          "threshold": 0.9296610169491525,
+          "escape_rate": 0.13025344882900225,
+          "overkill_rate": 0.006676193929569353
+        },
+        {
+          "threshold": 0.9447457627118644,
+          "escape_rate": 0.16073147256977863,
+          "overkill_rate": 0.0053750826525606294
+        },
+        {
+          "threshold": 0.9598305084745763,
+          "escape_rate": 0.20051331408405518,
+          "overkill_rate": 0.0043085979992747905
+        },
+        {
+          "threshold": 0.9749152542372881,
+          "escape_rate": 0.2659608598010908,
+          "overkill_rate": 0.0026875413262803147
+        },
+        {
+          "threshold": 0.99,
+          "escape_rate": 0.4632659608598011,
+          "overkill_rate": 0.0006185610989057868
+        }
+      ]
+    },
+    "int8_qdq": {
+      "n_tiles": 50000,
+      "n_defective_tiles": 3117,
+      "n_ok_tiles": 46883,
+      "roc_auc": 0.9940693701973933,
+      "pr_auc": 0.9515712103728088,
+      "accuracy": 0.97474,
+      "macro_f1_all": 0.8162598126733317,
+      "defect_macro_f1": 0.7874311075280299,
+      "operating_points": {
+        "cost_optimal": {
+          "threshold": 0.245,
+          "tp": 3074,
+          "fp": 1542,
+          "tn": 45341,
+          "fn": 43,
+          "escape_rate": 0.013795316008982997,
+          "overkill_rate": 0.03289038670733528,
+          "defect_recall": 0.986204683991017,
+          "defect_precision": 0.665944540727903,
+          "binary_f1": 0.7950342687184793,
+          "expected_cost": 48.04
+        },
+        "sla_escape_1pct": {
+          "threshold": 0.075,
+          "tp": 3092,
+          "fp": 3776,
+          "tn": 43107,
+          "fn": 25,
+          "escape_rate": 0.008020532563362208,
+          "overkill_rate": 0.08054092101614657,
+          "defect_recall": 0.9919794674366378,
+          "defect_precision": 0.45020384391380314,
+          "binary_f1": 0.6193289934902353,
+          "expected_cost": 85.52
+        },
+        "default_050": {
+          "threshold": 0.5,
+          "tp": 3036,
+          "fp": 1041,
+          "tn": 45842,
+          "fn": 81,
+          "escape_rate": 0.02598652550529355,
+          "overkill_rate": 0.022204210481411173,
+          "defect_recall": 0.9740134744947064,
+          "defect_precision": 0.7446651949963208,
+          "binary_f1": 0.8440366972477065,
+          "expected_cost": 53.22
+        }
+      },
+      "per_class": {
+        "ok": {
+          "precision": 0.9978731715786275,
+          "recall": 0.9807392871616577,
+          "f1": 0.9892320435451426,
+          "support": 46883
+        },
+        "open": {
+          "precision": 0.7936962750716332,
+          "recall": 0.8483920367534457,
+          "f1": 0.8201332346410066,
+          "support": 653
+        },
+        "short": {
+          "precision": 0.7048903878583473,
+          "recall": 0.88,
+          "f1": 0.7827715355805244,
+          "support": 475
+        },
+        "mousebite": {
+          "precision": 0.5731132075471698,
+          "recall": 0.8350515463917526,
+          "f1": 0.6797202797202797,
+          "support": 582
+        },
+        "spur": {
+          "precision": 0.7104795737122558,
+          "recall": 0.8333333333333334,
+          "f1": 0.7670182166826462,
+          "support": 480
+        },
+        "copper": {
+          "precision": 0.7422003284072249,
+          "recall": 0.9804772234273319,
+          "f1": 0.8448598130841122,
+          "support": 461
+        },
+        "pin-hole": {
+          "precision": 0.7315875613747954,
+          "recall": 0.9592274678111588,
+          "f1": 0.83008356545961,
+          "support": 466
+        }
+      },
+      "confusion_matrix": [
+        [
+          45980,
+          103,
+          155,
+          273,
+          132,
+          123,
+          117
+        ],
+        [
+          16,
+          554,
+          1,
+          74,
+          1,
+          1,
+          6
+        ],
+        [
+          24,
+          3,
+          418,
+          2,
+          24,
+          4,
+          0
+        ],
+        [
+          16,
+          33,
+          1,
+          486,
+          3,
+          2,
+          41
+        ],
+        [
+          29,
+          2,
+          18,
+          4,
+          400,
+          27,
+          0
+        ],
+        [
+          5,
+          1,
+          0,
+          0,
+          3,
+          452,
+          0
+        ],
+        [
+          8,
+          2,
+          0,
+          9,
+          0,
+          0,
+          447
+        ]
+      ],
+      "pareto_curve": [
+        {
+          "threshold": 0.0001,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00011937766417144369,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00014251026703029977,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00017012542798525892,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0002030917620904735,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00024244620170823283,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0002894266124716752,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0003455107294592218,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0004124626382901352,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0004923882631706741,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0005878016072274912,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.000701703828670383,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0008376776400682924,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.001,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.001193776641714437,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0014251026703029992,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0017012542798525892,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.002030917620904735,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0024244620170823282,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0028942661247167516,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.003455107294592218,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.004124626382901352,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.004923882631706742,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0058780160722749115,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00701703828670383,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.008376776400682925,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.01,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.01193776641714437,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.014251026703029992,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.017012542798525893,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.9999786703069343
+        },
+        {
+          "threshold": 0.020309176209047368,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.9999146812277371
+        },
+        {
+          "threshold": 0.024244620170823284,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.9989548450397798
+        },
+        {
+          "threshold": 0.028942661247167517,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.987116865388307
+        },
+        {
+          "threshold": 0.03455107294592222,
+          "escape_rate": 0.0009624639076034649,
+          "overkill_rate": 0.9030992044024486
+        },
+        {
+          "threshold": 0.04124626382901352,
+          "escape_rate": 0.0025665704202759063,
+          "overkill_rate": 0.6517714310091077
+        },
+        {
+          "threshold": 0.04923882631706741,
+          "escape_rate": 0.004812319538017324,
+          "overkill_rate": 0.19465477891773136
+        },
+        {
+          "threshold": 0.05878016072274912,
+          "escape_rate": 0.007378889958293231,
+          "overkill_rate": 0.1197235671778683
+        },
+        {
+          "threshold": 0.07017038286703829,
+          "escape_rate": 0.007699711260827719,
+          "overkill_rate": 0.08851822622272465
+        },
+        {
+          "threshold": 0.08376776400682924,
+          "escape_rate": 0.008341353865896696,
+          "overkill_rate": 0.07081458097817972
+        },
+        {
+          "threshold": 0.1,
+          "escape_rate": 0.00930381777350016,
+          "overkill_rate": 0.05942452488108696
+        },
+        {
+          "threshold": 0.11508474576271187,
+          "escape_rate": 0.009945460378569138,
+          "overkill_rate": 0.05332423266429196
+        },
+        {
+          "threshold": 0.13016949152542373,
+          "escape_rate": 0.010587102983638113,
+          "overkill_rate": 0.04835441417997995
+        },
+        {
+          "threshold": 0.1452542372881356,
+          "escape_rate": 0.011549566891241578,
+          "overkill_rate": 0.04442975065588806
+        },
+        {
+          "threshold": 0.16033898305084746,
+          "escape_rate": 0.011870388193776067,
+          "overkill_rate": 0.0419341765671992
+        },
+        {
+          "threshold": 0.17542372881355933,
+          "escape_rate": 0.011870388193776067,
+          "overkill_rate": 0.039353283706247466
+        },
+        {
+          "threshold": 0.19050847457627118,
+          "escape_rate": 0.012191209496310555,
+          "overkill_rate": 0.03749760040953011
+        },
+        {
+          "threshold": 0.20559322033898306,
+          "escape_rate": 0.012512030798845043,
+          "overkill_rate": 0.036047181281061366
+        },
+        {
+          "threshold": 0.22067796610169493,
+          "escape_rate": 0.013474494706448507,
+          "overkill_rate": 0.03461809184565834
+        },
+        {
+          "threshold": 0.23576271186440678,
+          "escape_rate": 0.013795316008982997,
+          "overkill_rate": 0.03350894780624107
+        },
+        {
+          "threshold": 0.2508474576271187,
+          "escape_rate": 0.013795316008982997,
+          "overkill_rate": 0.03257044131134953
+        },
+        {
+          "threshold": 0.2659322033898305,
+          "escape_rate": 0.013795316008982997,
+          "overkill_rate": 0.03171725358872086
+        },
+        {
+          "threshold": 0.2810169491525424,
+          "escape_rate": 0.013795316008982997,
+          "overkill_rate": 0.0307574174007636
+        },
+        {
+          "threshold": 0.29610169491525423,
+          "escape_rate": 0.015720243824189926,
+          "overkill_rate": 0.03005353752959495
+        },
+        {
+          "threshold": 0.3111864406779661,
+          "escape_rate": 0.01700352903432788,
+          "overkill_rate": 0.029349657658426294
+        },
+        {
+          "threshold": 0.326271186440678,
+          "escape_rate": 0.017965992941931345,
+          "overkill_rate": 0.028496469935797623
+        },
+        {
+          "threshold": 0.34135593220338983,
+          "escape_rate": 0.01860763554700032,
+          "overkill_rate": 0.027899238529957553
+        },
+        {
+          "threshold": 0.3564406779661017,
+          "escape_rate": 0.019249278152069296,
+          "overkill_rate": 0.027216688351854618
+        },
+        {
+          "threshold": 0.3715254237288136,
+          "escape_rate": 0.02021174205967276,
+          "overkill_rate": 0.026512808480685962
+        },
+        {
+          "threshold": 0.3866101694915254,
+          "escape_rate": 0.02021174205967276,
+          "overkill_rate": 0.025680950451123008
+        },
+        {
+          "threshold": 0.4016949152542373,
+          "escape_rate": 0.02213666987487969,
+          "overkill_rate": 0.025254356589808673
+        },
+        {
+          "threshold": 0.4167796610169492,
+          "escape_rate": 0.023419955085017645,
+          "overkill_rate": 0.024635795490902886
+        },
+        {
+          "threshold": 0.431864406779661,
+          "escape_rate": 0.02438241899262111,
+          "overkill_rate": 0.024166542243457118
+        },
+        {
+          "threshold": 0.4469491525423729,
+          "escape_rate": 0.02438241899262111,
+          "overkill_rate": 0.02354798114455133
+        },
+        {
+          "threshold": 0.4620338983050848,
+          "escape_rate": 0.0247032402951556,
+          "overkill_rate": 0.023121387283236993
+        },
+        {
+          "threshold": 0.4771186440677966,
+          "escape_rate": 0.025344882900224575,
+          "overkill_rate": 0.022801441887251243
+        },
+        {
+          "threshold": 0.4922033898305085,
+          "escape_rate": 0.025665704202759064,
+          "overkill_rate": 0.022310858946739755
+        },
+        {
+          "threshold": 0.5072881355932204,
+          "escape_rate": 0.02598652550529355,
+          "overkill_rate": 0.021926924471556853
+        },
+        {
+          "threshold": 0.5223728813559322,
+          "escape_rate": 0.02630734680782804,
+          "overkill_rate": 0.02137235245184822
+        },
+        {
+          "threshold": 0.5374576271186441,
+          "escape_rate": 0.026948989412897015,
+          "overkill_rate": 0.021073736748928183
+        },
+        {
+          "threshold": 0.5525423728813559,
+          "escape_rate": 0.027590632017965994,
+          "overkill_rate": 0.02062581319454813
+        },
+        {
+          "threshold": 0.5676271186440678,
+          "escape_rate": 0.02855309592556946,
+          "overkill_rate": 0.020305867798562378
+        },
+        {
+          "threshold": 0.5827118644067797,
+          "escape_rate": 0.029515559833172923,
+          "overkill_rate": 0.020007252095642344
+        },
+        {
+          "threshold": 0.5977966101694915,
+          "escape_rate": 0.0301572024382419,
+          "overkill_rate": 0.019623317620459442
+        },
+        {
+          "threshold": 0.6128813559322034,
+          "escape_rate": 0.03176130895091434,
+          "overkill_rate": 0.01909007529381652
+        },
+        {
+          "threshold": 0.6279661016949152,
+          "escape_rate": 0.03208213025344883,
+          "overkill_rate": 0.01870614081863362
+        },
+        {
+          "threshold": 0.6430508474576271,
+          "escape_rate": 0.03304459416105229,
+          "overkill_rate": 0.018300876650385
+        },
+        {
+          "threshold": 0.658135593220339,
+          "escape_rate": 0.03464870067372473,
+          "overkill_rate": 0.01785295309600495
+        },
+        {
+          "threshold": 0.6732203389830508,
+          "escape_rate": 0.036252807186397173,
+          "overkill_rate": 0.017277051383230595
+        },
+        {
+          "threshold": 0.6883050847457627,
+          "escape_rate": 0.0381777350016041,
+          "overkill_rate": 0.016722479363521957
+        },
+        {
+          "threshold": 0.7033898305084746,
+          "escape_rate": 0.03978184151427655,
+          "overkill_rate": 0.016061258878484738
+        },
+        {
+          "threshold": 0.7184745762711864,
+          "escape_rate": 0.04074430542188001,
+          "overkill_rate": 0.015634665017170403
+        },
+        {
+          "threshold": 0.7335593220338983,
+          "escape_rate": 0.04234841193455245,
+          "overkill_rate": 0.015208071155856068
+        },
+        {
+          "threshold": 0.7486440677966102,
+          "escape_rate": 0.04427333974975938,
+          "overkill_rate": 0.014760147601476014
+        },
+        {
+          "threshold": 0.763728813559322,
+          "escape_rate": 0.04683991017003529,
+          "overkill_rate": 0.014290894354030246
+        },
+        {
+          "threshold": 0.7788135593220339,
+          "escape_rate": 0.04908565928777671,
+          "overkill_rate": 0.013672333255124458
+        },
+        {
+          "threshold": 0.7938983050847457,
+          "escape_rate": 0.05261469361565608,
+          "overkill_rate": 0.01326706908687584
+        },
+        {
+          "threshold": 0.8089830508474576,
+          "escape_rate": 0.05582290664100096,
+          "overkill_rate": 0.01286180491862722
+        },
+        {
+          "threshold": 0.8240677966101695,
+          "escape_rate": 0.0603144048764838,
+          "overkill_rate": 0.012392551671181452
+        },
+        {
+          "threshold": 0.8391525423728813,
+          "escape_rate": 0.06769329483477703,
+          "overkill_rate": 0.01188063903760425
+        },
+        {
+          "threshold": 0.8542372881355932,
+          "escape_rate": 0.07282643567532884,
+          "overkill_rate": 0.011198088859501312
+        },
+        {
+          "threshold": 0.8693220338983051,
+          "escape_rate": 0.07795957651588066,
+          "overkill_rate": 0.010302241750741207
+        },
+        {
+          "threshold": 0.8844067796610169,
+          "escape_rate": 0.08533846647417388,
+          "overkill_rate": 0.009449054028112535
+        },
+        {
+          "threshold": 0.8994915254237288,
+          "escape_rate": 0.09817131857555342,
+          "overkill_rate": 0.008595866305483865
+        },
+        {
+          "threshold": 0.9145762711864407,
+          "escape_rate": 0.11132499197946744,
+          "overkill_rate": 0.007572041038329458
+        },
+        {
+          "threshold": 0.9296610169491525,
+          "escape_rate": 0.13025344882900225,
+          "overkill_rate": 0.006676193929569353
+        },
+        {
+          "threshold": 0.9447457627118644,
+          "escape_rate": 0.16073147256977863,
+          "overkill_rate": 0.0053750826525606294
+        },
+        {
+          "threshold": 0.9598305084745763,
+          "escape_rate": 0.20051331408405518,
+          "overkill_rate": 0.0043085979992747905
+        },
+        {
+          "threshold": 0.9749152542372881,
+          "escape_rate": 0.2659608598010908,
+          "overkill_rate": 0.0026875413262803147
+        },
+        {
+          "threshold": 0.99,
+          "escape_rate": 0.4632659608598011,
+          "overkill_rate": 0.0006185610989057868
+        }
+      ]
+    }
+  },
+  "eval_stress": {
+    "fp32": {
+      "n_tiles": 10000,
+      "n_defective_tiles": 615,
+      "n_ok_tiles": 9385,
+      "roc_auc": 0.9928295888179979,
+      "pr_auc": 0.9479084516183867,
+      "accuracy": 0.974,
+      "macro_f1_all": 0.8107337779017562,
+      "defect_macro_f1": 0.7810254367135657,
+      "operating_points": {
+        "cost_optimal": {
+          "threshold": 0.245,
+          "tp": 606,
+          "fp": 388,
+          "tn": 8997,
+          "fn": 9,
+          "escape_rate": 0.014634146341463415,
+          "overkill_rate": 0.041342567927543955,
+          "defect_recall": 0.9853658536585366,
+          "defect_precision": 0.6096579476861167,
+          "binary_f1": 0.7532628962088255,
+          "expected_cost": 56.800000000000004
+        },
+        "sla_escape_1pct": {
+          "threshold": 0.075,
+          "tp": 610,
+          "fp": 962,
+          "tn": 8423,
+          "fn": 5,
+          "escape_rate": 0.008130081300813009,
+          "overkill_rate": 0.10250399573787959,
+          "defect_recall": 0.991869918699187,
+          "defect_precision": 0.3880407124681934,
+          "binary_f1": 0.5578417924096936,
+          "expected_cost": 106.2
+        },
+        "default_050": {
+          "threshold": 0.5,
+          "tp": 599,
+          "fp": 215,
+          "tn": 9170,
+          "fn": 16,
+          "escape_rate": 0.026016260162601626,
+          "overkill_rate": 0.02290889717634523,
+          "defect_recall": 0.9739837398373984,
+          "defect_precision": 0.7358722358722358,
+          "binary_f1": 0.8383484954513646,
+          "expected_cost": 53.5
+        }
+      },
+      "per_class": {
+        "ok": {
+          "precision": 0.9976149176062445,
+          "recall": 0.9805007991475759,
+          "f1": 0.988983825030899,
+          "support": 9385
+        },
+        "open": {
+          "precision": 0.7062937062937062,
+          "recall": 0.8278688524590164,
+          "f1": 0.7622641509433963,
+          "support": 122
+        },
+        "short": {
+          "precision": 0.7105263157894737,
+          "recall": 0.8617021276595744,
+          "f1": 0.7788461538461539,
+          "support": 94
+        },
+        "mousebite": {
+          "precision": 0.5842696629213483,
+          "recall": 0.8253968253968254,
+          "f1": 0.6842105263157895,
+          "support": 126
+        },
+        "spur": {
+          "precision": 0.7238095238095238,
+          "recall": 0.8351648351648352,
+          "f1": 0.7755102040816326,
+          "support": 91
+        },
+        "copper": {
+          "precision": 0.7456140350877193,
+          "recall": 1.0,
+          "f1": 0.8542713567839196,
+          "support": 85
+        },
+        "pin-hole": {
+          "precision": 0.7459016393442623,
+          "recall": 0.9381443298969072,
+          "f1": 0.8310502283105022,
+          "support": 97
+        }
+      },
+      "confusion_matrix": [
+        [
+          9202,
+          29,
+          31,
+          53,
+          22,
+          25,
+          23
+        ],
+        [
+          4,
+          101,
+          0,
+          17,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          1,
+          81,
+          1,
+          7,
+          0,
+          0
+        ],
+        [
+          3,
+          11,
+          0,
+          104,
+          0,
+          0,
+          8
+        ],
+        [
+          8,
+          0,
+          2,
+          1,
+          76,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          85,
+          0
+        ],
+        [
+          3,
+          1,
+          0,
+          2,
+          0,
+          0,
+          91
+        ]
+      ],
+      "pareto_curve": [
+        {
+          "threshold": 0.0001,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00011937766417144369,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00014251026703029977,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00017012542798525892,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0002030917620904735,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00024244620170823283,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0002894266124716752,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0003455107294592218,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0004124626382901352,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0004923882631706741,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0005878016072274912,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.000701703828670383,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0008376776400682924,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.001,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.001193776641714437,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0014251026703029992,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0017012542798525892,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.002030917620904735,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0024244620170823282,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0028942661247167516,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.003455107294592218,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.004124626382901352,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.004923882631706742,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0058780160722749115,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00701703828670383,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.008376776400682925,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.01,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.01193776641714437,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.014251026703029992,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.017012542798525893,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.020309176209047368,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.999786893979755
+        },
+        {
+          "threshold": 0.024244620170823284,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.9987213638785296
+        },
+        {
+          "threshold": 0.028942661247167517,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.98529568460309
+        },
+        {
+          "threshold": 0.03455107294592222,
+          "escape_rate": 0.0032520325203252032,
+          "overkill_rate": 0.8575386254661694
+        },
+        {
+          "threshold": 0.04124626382901352,
+          "escape_rate": 0.0032520325203252032,
+          "overkill_rate": 0.4231220031965903
+        },
+        {
+          "threshold": 0.04923882631706741,
+          "escape_rate": 0.004878048780487805,
+          "overkill_rate": 0.22120404901438465
+        },
+        {
+          "threshold": 0.05878016072274912,
+          "escape_rate": 0.0065040650406504065,
+          "overkill_rate": 0.1490676611614278
+        },
+        {
+          "threshold": 0.07017038286703829,
+          "escape_rate": 0.008130081300813009,
+          "overkill_rate": 0.11092168353755993
+        },
+        {
+          "threshold": 0.08376776400682924,
+          "escape_rate": 0.008130081300813009,
+          "overkill_rate": 0.09120937666489079
+        },
+        {
+          "threshold": 0.1,
+          "escape_rate": 0.00975609756097561,
+          "overkill_rate": 0.07501331912626531
+        },
+        {
+          "threshold": 0.11508474576271187,
+          "escape_rate": 0.00975609756097561,
+          "overkill_rate": 0.06734150239744273
+        },
+        {
+          "threshold": 0.13016949152542373,
+          "escape_rate": 0.00975609756097561,
+          "overkill_rate": 0.06020245071923282
+        },
+        {
+          "threshold": 0.1452542372881356,
+          "escape_rate": 0.00975609756097561,
+          "overkill_rate": 0.0565796483750666
+        },
+        {
+          "threshold": 0.16033898305084746,
+          "escape_rate": 0.00975609756097561,
+          "overkill_rate": 0.0527437400106553
+        },
+        {
+          "threshold": 0.17542372881355933,
+          "escape_rate": 0.013008130081300813,
+          "overkill_rate": 0.04986680873734683
+        },
+        {
+          "threshold": 0.19050847457627118,
+          "escape_rate": 0.013008130081300813,
+          "overkill_rate": 0.046563665423548214
+        },
+        {
+          "threshold": 0.20559322033898306,
+          "escape_rate": 0.013008130081300813,
+          "overkill_rate": 0.04453915823122003
+        },
+        {
+          "threshold": 0.22067796610169493,
+          "escape_rate": 0.013008130081300813,
+          "overkill_rate": 0.043473628129994675
+        },
+        {
+          "threshold": 0.23576271186440678,
+          "escape_rate": 0.014634146341463415,
+          "overkill_rate": 0.041768779968034096
+        },
+        {
+          "threshold": 0.2508474576271187,
+          "escape_rate": 0.014634146341463415,
+          "overkill_rate": 0.04112946190729888
+        },
+        {
+          "threshold": 0.2659322033898305,
+          "escape_rate": 0.016260162601626018,
+          "overkill_rate": 0.03974427277570591
+        },
+        {
+          "threshold": 0.2810169491525424,
+          "escape_rate": 0.01951219512195122,
+          "overkill_rate": 0.03825253063399041
+        },
+        {
+          "threshold": 0.29610169491525423,
+          "escape_rate": 0.01951219512195122,
+          "overkill_rate": 0.03697389451251998
+        },
+        {
+          "threshold": 0.3111864406779661,
+          "escape_rate": 0.01951219512195122,
+          "overkill_rate": 0.035375599360681936
+        },
+        {
+          "threshold": 0.326271186440678,
+          "escape_rate": 0.02113821138211382,
+          "overkill_rate": 0.03399041022908897
+        },
+        {
+          "threshold": 0.34135593220338983,
+          "escape_rate": 0.02113821138211382,
+          "overkill_rate": 0.03249866808737347
+        },
+        {
+          "threshold": 0.3564406779661017,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.031220031965903037
+        },
+        {
+          "threshold": 0.3715254237288136,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.03004794885455514
+        },
+        {
+          "threshold": 0.3866101694915254,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.02855620671283964
+        },
+        {
+          "threshold": 0.4016949152542373,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.02749067661161428
+        },
+        {
+          "threshold": 0.4167796610169492,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.026744805540756526
+        },
+        {
+          "threshold": 0.431864406779661,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.02610548748002131
+        },
+        {
+          "threshold": 0.4469491525423729,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.025679275439531166
+        },
+        {
+          "threshold": 0.4620338983050848,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.024507192328183273
+        },
+        {
+          "threshold": 0.4771186440677966,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.023548215237080446
+        },
+        {
+          "threshold": 0.4922033898305085,
+          "escape_rate": 0.026016260162601626,
+          "overkill_rate": 0.023015450186467768
+        },
+        {
+          "threshold": 0.5072881355932204,
+          "escape_rate": 0.026016260162601626,
+          "overkill_rate": 0.022589238145977623
+        },
+        {
+          "threshold": 0.5223728813559322,
+          "escape_rate": 0.027642276422764227,
+          "overkill_rate": 0.022056473095364945
+        },
+        {
+          "threshold": 0.5374576271186441,
+          "escape_rate": 0.02926829268292683,
+          "overkill_rate": 0.02141715503462973
+        },
+        {
+          "threshold": 0.5525423728813559,
+          "escape_rate": 0.02926829268292683,
+          "overkill_rate": 0.02109749600426212
+        },
+        {
+          "threshold": 0.5676271186440678,
+          "escape_rate": 0.030894308943089432,
+          "overkill_rate": 0.020990942994139585
+        },
+        {
+          "threshold": 0.5827118644067797,
+          "escape_rate": 0.030894308943089432,
+          "overkill_rate": 0.019925412892914225
+        },
+        {
+          "threshold": 0.5977966101694915,
+          "escape_rate": 0.03414634146341464,
+          "overkill_rate": 0.019179541822056473
+        },
+        {
+          "threshold": 0.6128813559322034,
+          "escape_rate": 0.03577235772357724,
+          "overkill_rate": 0.018646776771443795
+        },
+        {
+          "threshold": 0.6279661016949152,
+          "escape_rate": 0.03739837398373984,
+          "overkill_rate": 0.01822056473095365
+        },
+        {
+          "threshold": 0.6430508474576271,
+          "escape_rate": 0.03739837398373984,
+          "overkill_rate": 0.018007458710708576
+        },
+        {
+          "threshold": 0.658135593220339,
+          "escape_rate": 0.03739837398373984,
+          "overkill_rate": 0.017794352690463505
+        },
+        {
+          "threshold": 0.6732203389830508,
+          "escape_rate": 0.03739837398373984,
+          "overkill_rate": 0.01715503462972829
+        },
+        {
+          "threshold": 0.6883050847457627,
+          "escape_rate": 0.03902439024390244,
+          "overkill_rate": 0.016409163558870538
+        },
+        {
+          "threshold": 0.7033898305084746,
+          "escape_rate": 0.04065040650406504,
+          "overkill_rate": 0.015769845498135322
+        },
+        {
+          "threshold": 0.7184745762711864,
+          "escape_rate": 0.04715447154471545,
+          "overkill_rate": 0.01534363345764518
+        },
+        {
+          "threshold": 0.7335593220338983,
+          "escape_rate": 0.04715447154471545,
+          "overkill_rate": 0.014704315396909962
+        },
+        {
+          "threshold": 0.7486440677966102,
+          "escape_rate": 0.05040650406504065,
+          "overkill_rate": 0.014064997336174747
+        },
+        {
+          "threshold": 0.763728813559322,
+          "escape_rate": 0.05203252032520325,
+          "overkill_rate": 0.013851891315929675
+        },
+        {
+          "threshold": 0.7788135593220339,
+          "escape_rate": 0.05365853658536585,
+          "overkill_rate": 0.013319126265316995
+        },
+        {
+          "threshold": 0.7938983050847457,
+          "escape_rate": 0.06016260162601626,
+          "overkill_rate": 0.012892914224826852
+        },
+        {
+          "threshold": 0.8089830508474576,
+          "escape_rate": 0.061788617886178863,
+          "overkill_rate": 0.012573255194459244
+        },
+        {
+          "threshold": 0.8240677966101695,
+          "escape_rate": 0.06504065040650407,
+          "overkill_rate": 0.011720831113478956
+        },
+        {
+          "threshold": 0.8391525423728813,
+          "escape_rate": 0.06829268292682927,
+          "overkill_rate": 0.011507725093233884
+        },
+        {
+          "threshold": 0.8542372881355932,
+          "escape_rate": 0.07642276422764227,
+          "overkill_rate": 0.010761854022376132
+        },
+        {
+          "threshold": 0.8693220338983051,
+          "escape_rate": 0.08617886178861789,
+          "overkill_rate": 0.009909429941395844
+        },
+        {
+          "threshold": 0.8844067796610169,
+          "escape_rate": 0.1008130081300813,
+          "overkill_rate": 0.009163558870538093
+        },
+        {
+          "threshold": 0.8994915254237288,
+          "escape_rate": 0.11544715447154472,
+          "overkill_rate": 0.008737346830047949
+        },
+        {
+          "threshold": 0.9145762711864407,
+          "escape_rate": 0.13658536585365855,
+          "overkill_rate": 0.008311134789557806
+        },
+        {
+          "threshold": 0.9296610169491525,
+          "escape_rate": 0.17235772357723578,
+          "overkill_rate": 0.0070324986680873735
+        },
+        {
+          "threshold": 0.9447457627118644,
+          "escape_rate": 0.18536585365853658,
+          "overkill_rate": 0.005860415556739478
+        },
+        {
+          "threshold": 0.9598305084745763,
+          "escape_rate": 0.21951219512195122,
+          "overkill_rate": 0.0044752264251465106
+        },
+        {
+          "threshold": 0.9749152542372881,
+          "escape_rate": 0.2910569105691057,
+          "overkill_rate": 0.002557272242940863
+        },
+        {
+          "threshold": 0.99,
+          "escape_rate": 0.4715447154471545,
+          "overkill_rate": 0.0004262120404901438
+        }
+      ]
+    },
+    "int8_qop": {
+      "n_tiles": 10000,
+      "n_defective_tiles": 615,
+      "n_ok_tiles": 9385,
+      "roc_auc": 0.9926807611176804,
+      "pr_auc": 0.9472478229751671,
+      "accuracy": 0.9735,
+      "macro_f1_all": 0.8054145512126264,
+      "defect_macro_f1": 0.7748285293432637,
+      "operating_points": {
+        "cost_optimal": {
+          "threshold": 0.245,
+          "tp": 606,
+          "fp": 386,
+          "tn": 8999,
+          "fn": 9,
+          "escape_rate": 0.014634146341463415,
+          "overkill_rate": 0.04112946190729888,
+          "defect_recall": 0.9853658536585366,
+          "defect_precision": 0.6108870967741935,
+          "binary_f1": 0.7542003733665215,
+          "expected_cost": 56.6
+        },
+        "sla_escape_1pct": {
+          "threshold": 0.075,
+          "tp": 610,
+          "fp": 995,
+          "tn": 8390,
+          "fn": 5,
+          "escape_rate": 0.008130081300813009,
+          "overkill_rate": 0.10602024507192329,
+          "defect_recall": 0.991869918699187,
+          "defect_precision": 0.38006230529595014,
+          "binary_f1": 0.5495495495495496,
+          "expected_cost": 109.5
+        },
+        "default_050": {
+          "threshold": 0.5,
+          "tp": 599,
+          "fp": 210,
+          "tn": 9175,
+          "fn": 16,
+          "escape_rate": 0.026016260162601626,
+          "overkill_rate": 0.022376132125732553,
+          "defect_recall": 0.9739837398373984,
+          "defect_precision": 0.7404202719406675,
+          "binary_f1": 0.8412921348314607,
+          "expected_cost": 53.0
+        }
+      },
+      "per_class": {
+        "ok": {
+          "precision": 0.9975067750677507,
+          "recall": 0.9805007991475759,
+          "f1": 0.9889306824288017,
+          "support": 9385
+        },
+        "open": {
+          "precision": 0.7021276595744681,
+          "recall": 0.8114754098360656,
+          "f1": 0.752851711026616,
+          "support": 122
+        },
+        "short": {
+          "precision": 0.7079646017699115,
+          "recall": 0.851063829787234,
+          "f1": 0.7729468599033816,
+          "support": 94
+        },
+        "mousebite": {
+          "precision": 0.5754189944134078,
+          "recall": 0.8174603174603174,
+          "f1": 0.6754098360655738,
+          "support": 126
+        },
+        "spur": {
+          "precision": 0.7169811320754716,
+          "recall": 0.8351648351648352,
+          "f1": 0.7715736040609137,
+          "support": 91
+        },
+        "copper": {
+          "precision": 0.7456140350877193,
+          "recall": 1.0,
+          "f1": 0.8542713567839196,
+          "support": 85
+        },
+        "pin-hole": {
+          "precision": 0.7377049180327869,
+          "recall": 0.9278350515463918,
+          "f1": 0.821917808219178,
+          "support": 97
+        }
+      },
+      "confusion_matrix": [
+        [
+          9202,
+          29,
+          31,
+          52,
+          22,
+          25,
+          24
+        ],
+        [
+          3,
+          99,
+          0,
+          20,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          1,
+          80,
+          1,
+          8,
+          0,
+          0
+        ],
+        [
+          4,
+          11,
+          0,
+          103,
+          0,
+          0,
+          8
+        ],
+        [
+          8,
+          0,
+          2,
+          1,
+          76,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          85,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          2,
+          0,
+          0,
+          90
+        ]
+      ],
+      "pareto_curve": [
+        {
+          "threshold": 0.0001,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00011937766417144369,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00014251026703029977,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00017012542798525892,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0002030917620904735,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00024244620170823283,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0002894266124716752,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0003455107294592218,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0004124626382901352,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0004923882631706741,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0005878016072274912,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.000701703828670383,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0008376776400682924,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.001,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.001193776641714437,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0014251026703029992,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0017012542798525892,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.002030917620904735,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0024244620170823282,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0028942661247167516,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.003455107294592218,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.004124626382901352,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.004923882631706742,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0058780160722749115,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00701703828670383,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.008376776400682925,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.01,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.01193776641714437,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.014251026703029992,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.017012542798525893,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.020309176209047368,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.999786893979755
+        },
+        {
+          "threshold": 0.024244620170823284,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.9993606819392648
+        },
+        {
+          "threshold": 0.028942661247167517,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.9906233351092169
+        },
+        {
+          "threshold": 0.03455107294592222,
+          "escape_rate": 0.0032520325203252032,
+          "overkill_rate": 0.9207245604688332
+        },
+        {
+          "threshold": 0.04124626382901352,
+          "escape_rate": 0.0032520325203252032,
+          "overkill_rate": 0.6265316995205115
+        },
+        {
+          "threshold": 0.04923882631706741,
+          "escape_rate": 0.004878048780487805,
+          "overkill_rate": 0.25199786893979753
+        },
+        {
+          "threshold": 0.05878016072274912,
+          "escape_rate": 0.0065040650406504065,
+          "overkill_rate": 0.15887053809270113
+        },
+        {
+          "threshold": 0.07017038286703829,
+          "escape_rate": 0.0065040650406504065,
+          "overkill_rate": 0.1158231220031966
+        },
+        {
+          "threshold": 0.08376776400682924,
+          "escape_rate": 0.00975609756097561,
+          "overkill_rate": 0.09270111880660628
+        },
+        {
+          "threshold": 0.1,
+          "escape_rate": 0.00975609756097561,
+          "overkill_rate": 0.07693127330847097
+        },
+        {
+          "threshold": 0.11508474576271187,
+          "escape_rate": 0.00975609756097561,
+          "overkill_rate": 0.06766116142781034
+        },
+        {
+          "threshold": 0.13016949152542373,
+          "escape_rate": 0.00975609756097561,
+          "overkill_rate": 0.060735215769845495
+        },
+        {
+          "threshold": 0.1452542372881356,
+          "escape_rate": 0.00975609756097561,
+          "overkill_rate": 0.05530101225359616
+        },
+        {
+          "threshold": 0.16033898305084746,
+          "escape_rate": 0.011382113821138212,
+          "overkill_rate": 0.05306339904102291
+        },
+        {
+          "threshold": 0.17542372881355933,
+          "escape_rate": 0.013008130081300813,
+          "overkill_rate": 0.05050612679808204
+        },
+        {
+          "threshold": 0.19050847457627118,
+          "escape_rate": 0.013008130081300813,
+          "overkill_rate": 0.04752264251465104
+        },
+        {
+          "threshold": 0.20559322033898306,
+          "escape_rate": 0.013008130081300813,
+          "overkill_rate": 0.04581779435269046
+        },
+        {
+          "threshold": 0.22067796610169493,
+          "escape_rate": 0.014634146341463415,
+          "overkill_rate": 0.04336707511987214
+        },
+        {
+          "threshold": 0.23576271186440678,
+          "escape_rate": 0.014634146341463415,
+          "overkill_rate": 0.04208843899840171
+        },
+        {
+          "threshold": 0.2508474576271187,
+          "escape_rate": 0.014634146341463415,
+          "overkill_rate": 0.04038359083644113
+        },
+        {
+          "threshold": 0.2659322033898305,
+          "escape_rate": 0.014634146341463415,
+          "overkill_rate": 0.03899840170484816
+        },
+        {
+          "threshold": 0.2810169491525424,
+          "escape_rate": 0.01788617886178862,
+          "overkill_rate": 0.037932871603622804
+        },
+        {
+          "threshold": 0.29610169491525423,
+          "escape_rate": 0.01951219512195122,
+          "overkill_rate": 0.03654768247202984
+        },
+        {
+          "threshold": 0.3111864406779661,
+          "escape_rate": 0.01951219512195122,
+          "overkill_rate": 0.03558870538092701
+        },
+        {
+          "threshold": 0.326271186440678,
+          "escape_rate": 0.02113821138211382,
+          "overkill_rate": 0.03388385721896644
+        },
+        {
+          "threshold": 0.34135593220338983,
+          "escape_rate": 0.02113821138211382,
+          "overkill_rate": 0.032605221097496
+        },
+        {
+          "threshold": 0.3564406779661017,
+          "escape_rate": 0.02113821138211382,
+          "overkill_rate": 0.03164624400639318
+        },
+        {
+          "threshold": 0.3715254237288136,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.030474160895045285
+        },
+        {
+          "threshold": 0.3866101694915254,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.028875865743207246
+        },
+        {
+          "threshold": 0.4016949152542373,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.027810335641981886
+        },
+        {
+          "threshold": 0.4167796610169492,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.026744805540756526
+        },
+        {
+          "threshold": 0.431864406779661,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.026212040490143848
+        },
+        {
+          "threshold": 0.4469491525423729,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.02535961640916356
+        },
+        {
+          "threshold": 0.4620338983050848,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.024400639318060736
+        },
+        {
+          "threshold": 0.4771186440677966,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.023548215237080446
+        },
+        {
+          "threshold": 0.4922033898305085,
+          "escape_rate": 0.026016260162601626,
+          "overkill_rate": 0.02269579115610016
+        },
+        {
+          "threshold": 0.5072881355932204,
+          "escape_rate": 0.027642276422764227,
+          "overkill_rate": 0.022376132125732553
+        },
+        {
+          "threshold": 0.5223728813559322,
+          "escape_rate": 0.02926829268292683,
+          "overkill_rate": 0.021736814064997338
+        },
+        {
+          "threshold": 0.5374576271186441,
+          "escape_rate": 0.032520325203252036,
+          "overkill_rate": 0.02109749600426212
+        },
+        {
+          "threshold": 0.5525423728813559,
+          "escape_rate": 0.03414634146341464,
+          "overkill_rate": 0.02077783697389451
+        },
+        {
+          "threshold": 0.5676271186440678,
+          "escape_rate": 0.03414634146341464,
+          "overkill_rate": 0.02035162493340437
+        },
+        {
+          "threshold": 0.5827118644067797,
+          "escape_rate": 0.03414634146341464,
+          "overkill_rate": 0.019925412892914225
+        },
+        {
+          "threshold": 0.5977966101694915,
+          "escape_rate": 0.03414634146341464,
+          "overkill_rate": 0.01949920085242408
+        },
+        {
+          "threshold": 0.6128813559322034,
+          "escape_rate": 0.03577235772357724,
+          "overkill_rate": 0.018859882791688865
+        },
+        {
+          "threshold": 0.6279661016949152,
+          "escape_rate": 0.03739837398373984,
+          "overkill_rate": 0.018540223761321258
+        },
+        {
+          "threshold": 0.6430508474576271,
+          "escape_rate": 0.03739837398373984,
+          "overkill_rate": 0.017794352690463505
+        },
+        {
+          "threshold": 0.658135593220339,
+          "escape_rate": 0.03739837398373984,
+          "overkill_rate": 0.017474693660095898
+        },
+        {
+          "threshold": 0.6732203389830508,
+          "escape_rate": 0.04065040650406504,
+          "overkill_rate": 0.01694192860948322
+        },
+        {
+          "threshold": 0.6883050847457627,
+          "escape_rate": 0.04390243902439024,
+          "overkill_rate": 0.016196057538625467
+        },
+        {
+          "threshold": 0.7033898305084746,
+          "escape_rate": 0.04715447154471545,
+          "overkill_rate": 0.01587639850825786
+        },
+        {
+          "threshold": 0.7184745762711864,
+          "escape_rate": 0.04878048780487805,
+          "overkill_rate": 0.015450186467767715
+        },
+        {
+          "threshold": 0.7335593220338983,
+          "escape_rate": 0.05040650406504065,
+          "overkill_rate": 0.01427810335641982
+        },
+        {
+          "threshold": 0.7486440677966102,
+          "escape_rate": 0.05203252032520325,
+          "overkill_rate": 0.013958444326052212
+        },
+        {
+          "threshold": 0.763728813559322,
+          "escape_rate": 0.05203252032520325,
+          "overkill_rate": 0.01374533830580714
+        },
+        {
+          "threshold": 0.7788135593220339,
+          "escape_rate": 0.055284552845528454,
+          "overkill_rate": 0.013106020245071924
+        },
+        {
+          "threshold": 0.7938983050847457,
+          "escape_rate": 0.05853658536585366,
+          "overkill_rate": 0.012786361214704315
+        },
+        {
+          "threshold": 0.8089830508474576,
+          "escape_rate": 0.06341463414634146,
+          "overkill_rate": 0.012360149174214172
+        },
+        {
+          "threshold": 0.8240677966101695,
+          "escape_rate": 0.06829268292682927,
+          "overkill_rate": 0.012040490143846564
+        },
+        {
+          "threshold": 0.8391525423728813,
+          "escape_rate": 0.07479674796747968,
+          "overkill_rate": 0.011507725093233884
+        },
+        {
+          "threshold": 0.8542372881355932,
+          "escape_rate": 0.07479674796747968,
+          "overkill_rate": 0.010761854022376132
+        },
+        {
+          "threshold": 0.8693220338983051,
+          "escape_rate": 0.08455284552845528,
+          "overkill_rate": 0.010122535961640916
+        },
+        {
+          "threshold": 0.8844067796610169,
+          "escape_rate": 0.1024390243902439,
+          "overkill_rate": 0.009376664890783164
+        },
+        {
+          "threshold": 0.8994915254237288,
+          "escape_rate": 0.12520325203252033,
+          "overkill_rate": 0.008843899840170484
+        },
+        {
+          "threshold": 0.9145762711864407,
+          "escape_rate": 0.13658536585365855,
+          "overkill_rate": 0.008098028769312733
+        },
+        {
+          "threshold": 0.9296610169491525,
+          "escape_rate": 0.16910569105691056,
+          "overkill_rate": 0.006925945657964837
+        },
+        {
+          "threshold": 0.9447457627118644,
+          "escape_rate": 0.18536585365853658,
+          "overkill_rate": 0.005434203516249334
+        },
+        {
+          "threshold": 0.9598305084745763,
+          "escape_rate": 0.22113821138211381,
+          "overkill_rate": 0.004368673415023974
+        },
+        {
+          "threshold": 0.9749152542372881,
+          "escape_rate": 0.2991869918699187,
+          "overkill_rate": 0.002450719232818327
+        },
+        {
+          "threshold": 0.99,
+          "escape_rate": 0.4813008130081301,
+          "overkill_rate": 0.0004262120404901438
+        }
+      ]
+    },
+    "int8_qdq": {
+      "n_tiles": 10000,
+      "n_defective_tiles": 615,
+      "n_ok_tiles": 9385,
+      "roc_auc": 0.9926807611176804,
+      "pr_auc": 0.9472478229751671,
+      "accuracy": 0.9735,
+      "macro_f1_all": 0.8054145512126264,
+      "defect_macro_f1": 0.7748285293432637,
+      "operating_points": {
+        "cost_optimal": {
+          "threshold": 0.245,
+          "tp": 606,
+          "fp": 386,
+          "tn": 8999,
+          "fn": 9,
+          "escape_rate": 0.014634146341463415,
+          "overkill_rate": 0.04112946190729888,
+          "defect_recall": 0.9853658536585366,
+          "defect_precision": 0.6108870967741935,
+          "binary_f1": 0.7542003733665215,
+          "expected_cost": 56.6
+        },
+        "sla_escape_1pct": {
+          "threshold": 0.075,
+          "tp": 610,
+          "fp": 995,
+          "tn": 8390,
+          "fn": 5,
+          "escape_rate": 0.008130081300813009,
+          "overkill_rate": 0.10602024507192329,
+          "defect_recall": 0.991869918699187,
+          "defect_precision": 0.38006230529595014,
+          "binary_f1": 0.5495495495495496,
+          "expected_cost": 109.5
+        },
+        "default_050": {
+          "threshold": 0.5,
+          "tp": 599,
+          "fp": 210,
+          "tn": 9175,
+          "fn": 16,
+          "escape_rate": 0.026016260162601626,
+          "overkill_rate": 0.022376132125732553,
+          "defect_recall": 0.9739837398373984,
+          "defect_precision": 0.7404202719406675,
+          "binary_f1": 0.8412921348314607,
+          "expected_cost": 53.0
+        }
+      },
+      "per_class": {
+        "ok": {
+          "precision": 0.9975067750677507,
+          "recall": 0.9805007991475759,
+          "f1": 0.9889306824288017,
+          "support": 9385
+        },
+        "open": {
+          "precision": 0.7021276595744681,
+          "recall": 0.8114754098360656,
+          "f1": 0.752851711026616,
+          "support": 122
+        },
+        "short": {
+          "precision": 0.7079646017699115,
+          "recall": 0.851063829787234,
+          "f1": 0.7729468599033816,
+          "support": 94
+        },
+        "mousebite": {
+          "precision": 0.5754189944134078,
+          "recall": 0.8174603174603174,
+          "f1": 0.6754098360655738,
+          "support": 126
+        },
+        "spur": {
+          "precision": 0.7169811320754716,
+          "recall": 0.8351648351648352,
+          "f1": 0.7715736040609137,
+          "support": 91
+        },
+        "copper": {
+          "precision": 0.7456140350877193,
+          "recall": 1.0,
+          "f1": 0.8542713567839196,
+          "support": 85
+        },
+        "pin-hole": {
+          "precision": 0.7377049180327869,
+          "recall": 0.9278350515463918,
+          "f1": 0.821917808219178,
+          "support": 97
+        }
+      },
+      "confusion_matrix": [
+        [
+          9202,
+          29,
+          31,
+          52,
+          22,
+          25,
+          24
+        ],
+        [
+          3,
+          99,
+          0,
+          20,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          1,
+          80,
+          1,
+          8,
+          0,
+          0
+        ],
+        [
+          4,
+          11,
+          0,
+          103,
+          0,
+          0,
+          8
+        ],
+        [
+          8,
+          0,
+          2,
+          1,
+          76,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          85,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          2,
+          0,
+          0,
+          90
+        ]
+      ],
+      "pareto_curve": [
+        {
+          "threshold": 0.0001,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00011937766417144369,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00014251026703029977,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00017012542798525892,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0002030917620904735,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00024244620170823283,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0002894266124716752,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0003455107294592218,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0004124626382901352,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0004923882631706741,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0005878016072274912,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.000701703828670383,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0008376776400682924,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.001,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.001193776641714437,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0014251026703029992,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0017012542798525892,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.002030917620904735,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0024244620170823282,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0028942661247167516,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.003455107294592218,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.004124626382901352,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.004923882631706742,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.0058780160722749115,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.00701703828670383,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.008376776400682925,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.01,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.01193776641714437,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.014251026703029992,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.017012542798525893,
+          "escape_rate": 0.0,
+          "overkill_rate": 1.0
+        },
+        {
+          "threshold": 0.020309176209047368,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.999786893979755
+        },
+        {
+          "threshold": 0.024244620170823284,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.9993606819392648
+        },
+        {
+          "threshold": 0.028942661247167517,
+          "escape_rate": 0.0,
+          "overkill_rate": 0.9906233351092169
+        },
+        {
+          "threshold": 0.03455107294592222,
+          "escape_rate": 0.0032520325203252032,
+          "overkill_rate": 0.9207245604688332
+        },
+        {
+          "threshold": 0.04124626382901352,
+          "escape_rate": 0.0032520325203252032,
+          "overkill_rate": 0.6265316995205115
+        },
+        {
+          "threshold": 0.04923882631706741,
+          "escape_rate": 0.004878048780487805,
+          "overkill_rate": 0.25199786893979753
+        },
+        {
+          "threshold": 0.05878016072274912,
+          "escape_rate": 0.0065040650406504065,
+          "overkill_rate": 0.15887053809270113
+        },
+        {
+          "threshold": 0.07017038286703829,
+          "escape_rate": 0.0065040650406504065,
+          "overkill_rate": 0.1158231220031966
+        },
+        {
+          "threshold": 0.08376776400682924,
+          "escape_rate": 0.00975609756097561,
+          "overkill_rate": 0.09270111880660628
+        },
+        {
+          "threshold": 0.1,
+          "escape_rate": 0.00975609756097561,
+          "overkill_rate": 0.07693127330847097
+        },
+        {
+          "threshold": 0.11508474576271187,
+          "escape_rate": 0.00975609756097561,
+          "overkill_rate": 0.06766116142781034
+        },
+        {
+          "threshold": 0.13016949152542373,
+          "escape_rate": 0.00975609756097561,
+          "overkill_rate": 0.060735215769845495
+        },
+        {
+          "threshold": 0.1452542372881356,
+          "escape_rate": 0.00975609756097561,
+          "overkill_rate": 0.05530101225359616
+        },
+        {
+          "threshold": 0.16033898305084746,
+          "escape_rate": 0.011382113821138212,
+          "overkill_rate": 0.05306339904102291
+        },
+        {
+          "threshold": 0.17542372881355933,
+          "escape_rate": 0.013008130081300813,
+          "overkill_rate": 0.05050612679808204
+        },
+        {
+          "threshold": 0.19050847457627118,
+          "escape_rate": 0.013008130081300813,
+          "overkill_rate": 0.04752264251465104
+        },
+        {
+          "threshold": 0.20559322033898306,
+          "escape_rate": 0.013008130081300813,
+          "overkill_rate": 0.04581779435269046
+        },
+        {
+          "threshold": 0.22067796610169493,
+          "escape_rate": 0.014634146341463415,
+          "overkill_rate": 0.04336707511987214
+        },
+        {
+          "threshold": 0.23576271186440678,
+          "escape_rate": 0.014634146341463415,
+          "overkill_rate": 0.04208843899840171
+        },
+        {
+          "threshold": 0.2508474576271187,
+          "escape_rate": 0.014634146341463415,
+          "overkill_rate": 0.04038359083644113
+        },
+        {
+          "threshold": 0.2659322033898305,
+          "escape_rate": 0.014634146341463415,
+          "overkill_rate": 0.03899840170484816
+        },
+        {
+          "threshold": 0.2810169491525424,
+          "escape_rate": 0.01788617886178862,
+          "overkill_rate": 0.037932871603622804
+        },
+        {
+          "threshold": 0.29610169491525423,
+          "escape_rate": 0.01951219512195122,
+          "overkill_rate": 0.03654768247202984
+        },
+        {
+          "threshold": 0.3111864406779661,
+          "escape_rate": 0.01951219512195122,
+          "overkill_rate": 0.03558870538092701
+        },
+        {
+          "threshold": 0.326271186440678,
+          "escape_rate": 0.02113821138211382,
+          "overkill_rate": 0.03388385721896644
+        },
+        {
+          "threshold": 0.34135593220338983,
+          "escape_rate": 0.02113821138211382,
+          "overkill_rate": 0.032605221097496
+        },
+        {
+          "threshold": 0.3564406779661017,
+          "escape_rate": 0.02113821138211382,
+          "overkill_rate": 0.03164624400639318
+        },
+        {
+          "threshold": 0.3715254237288136,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.030474160895045285
+        },
+        {
+          "threshold": 0.3866101694915254,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.028875865743207246
+        },
+        {
+          "threshold": 0.4016949152542373,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.027810335641981886
+        },
+        {
+          "threshold": 0.4167796610169492,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.026744805540756526
+        },
+        {
+          "threshold": 0.431864406779661,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.026212040490143848
+        },
+        {
+          "threshold": 0.4469491525423729,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.02535961640916356
+        },
+        {
+          "threshold": 0.4620338983050848,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.024400639318060736
+        },
+        {
+          "threshold": 0.4771186440677966,
+          "escape_rate": 0.024390243902439025,
+          "overkill_rate": 0.023548215237080446
+        },
+        {
+          "threshold": 0.4922033898305085,
+          "escape_rate": 0.026016260162601626,
+          "overkill_rate": 0.02269579115610016
+        },
+        {
+          "threshold": 0.5072881355932204,
+          "escape_rate": 0.027642276422764227,
+          "overkill_rate": 0.022376132125732553
+        },
+        {
+          "threshold": 0.5223728813559322,
+          "escape_rate": 0.02926829268292683,
+          "overkill_rate": 0.021736814064997338
+        },
+        {
+          "threshold": 0.5374576271186441,
+          "escape_rate": 0.032520325203252036,
+          "overkill_rate": 0.02109749600426212
+        },
+        {
+          "threshold": 0.5525423728813559,
+          "escape_rate": 0.03414634146341464,
+          "overkill_rate": 0.02077783697389451
+        },
+        {
+          "threshold": 0.5676271186440678,
+          "escape_rate": 0.03414634146341464,
+          "overkill_rate": 0.02035162493340437
+        },
+        {
+          "threshold": 0.5827118644067797,
+          "escape_rate": 0.03414634146341464,
+          "overkill_rate": 0.019925412892914225
+        },
+        {
+          "threshold": 0.5977966101694915,
+          "escape_rate": 0.03414634146341464,
+          "overkill_rate": 0.01949920085242408
+        },
+        {
+          "threshold": 0.6128813559322034,
+          "escape_rate": 0.03577235772357724,
+          "overkill_rate": 0.018859882791688865
+        },
+        {
+          "threshold": 0.6279661016949152,
+          "escape_rate": 0.03739837398373984,
+          "overkill_rate": 0.018540223761321258
+        },
+        {
+          "threshold": 0.6430508474576271,
+          "escape_rate": 0.03739837398373984,
+          "overkill_rate": 0.017794352690463505
+        },
+        {
+          "threshold": 0.658135593220339,
+          "escape_rate": 0.03739837398373984,
+          "overkill_rate": 0.017474693660095898
+        },
+        {
+          "threshold": 0.6732203389830508,
+          "escape_rate": 0.04065040650406504,
+          "overkill_rate": 0.01694192860948322
+        },
+        {
+          "threshold": 0.6883050847457627,
+          "escape_rate": 0.04390243902439024,
+          "overkill_rate": 0.016196057538625467
+        },
+        {
+          "threshold": 0.7033898305084746,
+          "escape_rate": 0.04715447154471545,
+          "overkill_rate": 0.01587639850825786
+        },
+        {
+          "threshold": 0.7184745762711864,
+          "escape_rate": 0.04878048780487805,
+          "overkill_rate": 0.015450186467767715
+        },
+        {
+          "threshold": 0.7335593220338983,
+          "escape_rate": 0.05040650406504065,
+          "overkill_rate": 0.01427810335641982
+        },
+        {
+          "threshold": 0.7486440677966102,
+          "escape_rate": 0.05203252032520325,
+          "overkill_rate": 0.013958444326052212
+        },
+        {
+          "threshold": 0.763728813559322,
+          "escape_rate": 0.05203252032520325,
+          "overkill_rate": 0.01374533830580714
+        },
+        {
+          "threshold": 0.7788135593220339,
+          "escape_rate": 0.055284552845528454,
+          "overkill_rate": 0.013106020245071924
+        },
+        {
+          "threshold": 0.7938983050847457,
+          "escape_rate": 0.05853658536585366,
+          "overkill_rate": 0.012786361214704315
+        },
+        {
+          "threshold": 0.8089830508474576,
+          "escape_rate": 0.06341463414634146,
+          "overkill_rate": 0.012360149174214172
+        },
+        {
+          "threshold": 0.8240677966101695,
+          "escape_rate": 0.06829268292682927,
+          "overkill_rate": 0.012040490143846564
+        },
+        {
+          "threshold": 0.8391525423728813,
+          "escape_rate": 0.07479674796747968,
+          "overkill_rate": 0.011507725093233884
+        },
+        {
+          "threshold": 0.8542372881355932,
+          "escape_rate": 0.07479674796747968,
+          "overkill_rate": 0.010761854022376132
+        },
+        {
+          "threshold": 0.8693220338983051,
+          "escape_rate": 0.08455284552845528,
+          "overkill_rate": 0.010122535961640916
+        },
+        {
+          "threshold": 0.8844067796610169,
+          "escape_rate": 0.1024390243902439,
+          "overkill_rate": 0.009376664890783164
+        },
+        {
+          "threshold": 0.8994915254237288,
+          "escape_rate": 0.12520325203252033,
+          "overkill_rate": 0.008843899840170484
+        },
+        {
+          "threshold": 0.9145762711864407,
+          "escape_rate": 0.13658536585365855,
+          "overkill_rate": 0.008098028769312733
+        },
+        {
+          "threshold": 0.9296610169491525,
+          "escape_rate": 0.16910569105691056,
+          "overkill_rate": 0.006925945657964837
+        },
+        {
+          "threshold": 0.9447457627118644,
+          "escape_rate": 0.18536585365853658,
+          "overkill_rate": 0.005434203516249334
+        },
+        {
+          "threshold": 0.9598305084745763,
+          "escape_rate": 0.22113821138211381,
+          "overkill_rate": 0.004368673415023974
+        },
+        {
+          "threshold": 0.9749152542372881,
+          "escape_rate": 0.2991869918699187,
+          "overkill_rate": 0.002450719232818327
+        },
+        {
+          "threshold": 0.99,
+          "escape_rate": 0.4813008130081301,
+          "overkill_rate": 0.0004262120404901438
+        }
+      ]
+    }
+  }
+}

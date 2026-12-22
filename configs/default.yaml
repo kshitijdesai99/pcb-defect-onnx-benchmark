@@ -1,0 +1,49 @@
+seed: 42
+
+data:
+  raw_dir: "data/raw/DeepPCB"
+  cache_dir: "data/processed"
+  tile_size: 64
+  stride: 64
+  # Minimum fraction of a defect bbox inside a tile (or bbox center containment) to label tile defective
+  min_box_overlap_ratio: 0.50
+  # Board-level split from official trainval.txt (test.txt is strictly held-out)
+  val_board_ratio: 0.15
+  # Negative-to-positive sampling cap during training only (val/test use 100% of tiles)
+  train_neg_pos_ratio: 3.0
+  # Realistic optical inspection perturbations during training (and optional stress test)
+  max_alignment_jitter_px: 1
+  illumination_gain_range: [0.92, 1.08]
+  gaussian_noise_std: 0.015
+
+model:
+  base_channels: 32
+  num_classes: 7  # 0=OK, 1=open, 2=short, 3=mousebite, 4=spur, 5=copper, 6=pin-hole
+  dropout: 0.15
+
+train:
+  epochs: 22
+  batch_size: 128
+  lr: 2.0e-3
+  weight_decay: 1.0e-4
+  num_workers: 0
+  # Escape (missing a real defect) is far more costly than overkill (false reject / manual review)
+  escape_cost_weight: 20.0
+  overkill_cost_weight: 1.0
+  target_max_escape_rate: 0.01
+
+quantization:
+  calibration_boards: 40
+  max_calibration_tiles: 1500
+
+benchmark:
+  warmup_runs: 30
+  latency_runs: 300
+  throughput_batches: 80
+  throughput_batch_size: 32
+  intra_op_threads: 4
+  inter_op_threads: 1
+
+artifacts:
+  output_dir: "artifacts"
+  reports_dir: "reports"
