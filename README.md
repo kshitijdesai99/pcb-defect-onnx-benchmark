@@ -8,7 +8,7 @@ A printed circuit board (PCB) connects electronic components through thin copper
 - **32-bit ONNX model (`FP32`, `40.5 KB`):** Caught **3,104 of 3,117 defective cells** (**99.58% recall**, `0.42%` escape rate, `13` missed) at **71.72% precision** (`1,224` false alarms) in `7.72 ms` per board pair on 4 CPU cores.
 - **8-bit ONNX model (`INT8`, `15.0 KB`–`19.7 KB`):** Kept the **exact same 99.58% recall (`13` missed)** and **71.65% precision** (`1,228` false alarms — 4 extra across 50,000 cells), while running **2.37× faster** on 4 CPU cores (`3.26 ms` per board pair), **2.62× faster** on 1 CPU core (`10.95 ms`), **2.7× smaller**, and using **12% less memory** inside a CPU-only Docker container.
 
-![Full-image PCB inspection walkthrough showing a broken copper trace, true flags, and verified review cells](reports/full-grid-inspection.gif)
+![The full-image CNN flags 12 cells for review on a test board. Nine contain defects. The final chart compares FP32 and two INT8 ONNX models.](reports/full-image-onnx.gif)
 
 [Full 8-bit Docker benchmark](BENCHMARK.md) · [Saved Docker results](reports/context_int8_docker.json)
 
