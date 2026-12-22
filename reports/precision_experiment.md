@@ -52,6 +52,19 @@ python scripts/precision_experiment.py select
 python scripts/precision_experiment.py evaluate
 ```
 
+## Compare CPU inference
+
+After training and exporting, run `python scripts/compare_runtimes.py` from the repository root. The script needs the local PyTorch checkpoint (`data/processed/precision/cnn.pt`) and its matching export (`artifacts/context_cnn.onnx`).
+
+We timed the same FP32 network on an Apple M4 Pro with four CPU threads. Each call processed all four rotations of one validation pair. After ten warm-up calls per runtime, we checked the raw scores on all 152 pairs, then alternated execution order over three passes. The largest absolute score difference was 0.00000787.
+
+| Runtime | Median time per pair (456 calls each) |
+|---|---:|
+| PyTorch 2.16.0 | 6.87 ms |
+| ONNX Runtime 1.32.0 | 7.90 ms |
+
+These timings exclude file loading, image preparation and combining the predictions. Repeat on the deployment hardware before selecting a runtime.
+
 ## Interpreting the comparison
 
 The new system recovered 36 missed cells and introduced six misses. Seven misses were common to both. Paired resampling of whole test images (5,000 draws) gave 95% intervals of +2.87 to +7.31 percentage points for precision and +0.57 to +1.39 for recall. These intervals cover image sampling only. Several design choices changed together, so their individual contributions remain uncertain.

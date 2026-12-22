@@ -1,14 +1,26 @@
-# PCB inspection with ONNX inference
+# Detecting defects on printed circuit boards
 
-Given a photo of a printed circuit board (PCB) and a matching defect-free reference, **where should an inspector look?** The model marks suspicious areas on a 10 × 10 grid. Under our review policy, one flagged cell is enough to send the board to a person.
+A printed circuit board (PCB) connects electronic components through thin copper paths called traces. A gap can break a connection. A sliver of extra copper can connect two paths that should stay separate.
+
+**Where should an inspector look?** We compare a board image with a defect-free example of the same design and mark suspicious areas on a 10 × 10 grid. A single flag sends the board for human review.
+
+On 500 test images, the new model **reduced missed defective cells from 43 to 13** while also **cutting false alarms from 1,542 to 1,224**.
 
 ![PCB inspection walkthrough showing a notch in a copper trace, six correct flags and one false alarm](reports/pcb-inspection.gif)
 
-[Download the 40-second walkthrough (MP4)](reports/pcb-inspection.mp4?raw=1) · [Run the experiment](reports/precision_experiment.md) · [Run the CPU benchmark](BENCHMARK.md)
+[Run the experiment](reports/precision_experiment.md) · [Benchmark the original model](BENCHMARK.md)
+
+## Why we changed what the model sees
+
+**1. Start with small patches.** The original model checks each 64 × 64 patch independently and can identify six defect types. When a trace crosses a patch boundary, the model cannot see how it continues on the other side.
+
+**2. Test a more sensitive setting.** Lowering the alert threshold caught eight more defective cells on validation but added 345 false alarms. At the original threshold, 338 of 474 false alarms bordered a labeled defect. Could seeing both sides of a boundary help?
+
+**3. Train on complete image pairs.** We used PyTorch to train a convolutional neural network (CNN) to recognize patterns such as a notch in a trace. It sees the complete board image and reference together and predicts whether each of 100 cells contains a defect. At the same 99.03% validation recall, it raised 360 false alarms versus 819 for the adjusted original model. We selected it for testing.
+
+**4. Run the trained model outside PyTorch.** We exported its learned weights and operations to Open Neural Network Exchange (ONNX), a portable model format. ONNX Runtime loads that file and makes predictions on a CPU. We [measured speed separately](#did-exporting-the-model-make-it-faster).
 
 ## From two images to 100 decisions
-
-A convolutional neural network (CNN) learns to recognize local patterns such as a notch in a copper trace. The experimental model processes the **two complete images together**, so a pattern can extend across a grid line. The grid tells us where to report the result.
 
 | Stage | Dimensions | What the model uses or returns |
 |---|---|---|
@@ -23,14 +35,6 @@ We split [DeepPCB](https://github.com/tangsanli5201/DeepPCB) by image pair, keep
 |:---:|:---:|:---:|
 | **848 pairs** · learn patterns | **152 pairs** · select model and cutoff | **500 pairs** · measure performance |
 
-## Why we changed the design
-
-**First, we optimized speed.** The original model inspects one 64 × 64 tile at a time and can identify six defect types. Converting its weights from 32-bit floating point (FP32) to 8-bit integers (INT8) increased CPU throughput **1.84×** in Docker, with one additional missed cell on the test set.
-
-**Then we tried to catch more defects.** Lowering the original model’s alert threshold caught eight more defective cells on validation but added 345 false alarms. At the original threshold, 338 of 474 false alarms touched a labeled defect. We wanted to see whether the model could make better decisions if it could follow a trace across a tile boundary.
-
-**We tested a model that scores all 100 cells together.** It predicts defect presence only. At 99.03% validation recall, it raised 360 false alarms versus 819 for the original model adjusted to the same recall. We selected it for the test comparison.
-
 ## Results on 50,000 test cells
 
 | Model | Recall | Precision | Missed cells | False alarms |
@@ -41,13 +45,21 @@ We split [DeepPCB](https://github.com/tangsanli5201/DeepPCB) by image pair, keep
 - **Recall** — The experiment found 3,104 of 3,117 defective cells.
 - **Precision** — Of 4,328 flagged cells, 3,104 were defective. Reaching 85% with the same number of correct flags would require 677 fewer false alarms.
 
-Both systems flagged all 500 test boards. Every board had a defect, so we cannot estimate how often a clean board would go to review. The INT8 model remains the default pending tests on clean boards, new layouts and CPU timing for the experimental model.
+Several design choices changed together, so these results measure the combined effect.
+
+Both systems flagged all 500 test boards. Every board had a defect, so we cannot estimate how often a clean board would go to review. The INT8 model remains the default pending tests on clean boards, new layouts and end-to-end inspection time.
 
 [Validation comparison](reports/precision_experiment.md#model-selection) · [Test counts](reports/precision_test.json) · [Download the experimental model](artifacts/context_cnn.onnx)
 
-## How inference works
+## Did exporting the model make it faster?
 
-ONNX is the file format for the trained network. ONNX Runtime runs it on the CPU. The surrounding Python code prepares the images and combines the predictions.
+On an Apple M4 Pro, the same trained network took **6.87 ms in PyTorch** and **7.90 ms in ONNX Runtime** per image pair. ONNX Runtime took about **15% longer** on this CPU. The [timing comparison](reports/precision_experiment.md#compare-cpu-inference) covers only the network calculation.
+
+The **1.84× throughput gain** in the [original Docker benchmark](BENCHMARK.md) came from a different change. We reduced the original model’s numerical precision from 32-bit floating point to 8-bit integers. Both versions ran in ONNX Runtime. The faster version missed one additional defective cell.
+
+## How a prediction becomes a review decision
+
+Python prepares four rotated views of the image pair. After ONNX Runtime scores each view, Python aligns the grids with the original image and averages the four scores for each cell.
 
 ```mermaid
 flowchart LR
