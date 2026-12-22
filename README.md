@@ -33,7 +33,7 @@ Only 3,117 of the 50,000 test cells contained defects. Calling every cell clean 
 
 **What changed between runs 1 and 2?** We kept the trained network and lowered the alert cutoff from **0.50 to 0.245**. For example, a cell scoring 0.30 passes in run 1 and triggers review in run 2. This caught **39 more defective cells** at the cost of **491 more false alarms**.
 
-![Precision and recall for two simple rules, the first network at two cutoffs, its 8-bit version and the final network](reports/figures/progress.png)
+![Precision and recall for two simple rules, runs 1–2 at two cutoffs, run 3 with 8-bit arithmetic and run 4 with full images](reports/figures/evaluation-runs.png)
 
 | Test checkpoint | Precision | Recall | Missed cells | False alarms |
 |---|---:|---:|---:|---:|
@@ -57,7 +57,7 @@ Several choices changed together, including the training objective. We measured 
 
 ### Could a different cutoff reach 85% precision?
 
-![Precision versus recall across cutoffs, with a close-up from 97 to 100 percent recall](reports/figures/precision_recall.png)
+![Precision versus recall across cutoffs, with a close-up from 97 to 100 percent recall](reports/figures/precision-recall-by-run.png)
 
 Runs 1 and 2 appear as two dots on the same blue curve because they use the same scores. Moving right catches more defective cells. Moving up makes a larger share of flags correct. The star marks our stretch goal of **85% precision at 99.58% recall**. No curve reaches it. With 3,104 correct flags, we would need to eliminate at least **677 false alarms**. We used these test curves to describe performance after selection.
 

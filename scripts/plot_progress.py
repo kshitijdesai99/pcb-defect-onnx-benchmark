@@ -124,7 +124,7 @@ def draw(rows, y, fp, q, final):
                 fontsize=10,
                 weight="bold" if i == 5 else "normal",
             )
-    fig.savefig(OUT / "progress.png", dpi=160)
+    fig.savefig(OUT / "evaluation-runs.png", dpi=160)
     plt.close(fig)
     fig, axes = panels()
     for scores, label, color, style, indices in [
@@ -172,7 +172,7 @@ def draw(rows, y, fp, q, final):
         ax.scatter(99.58, 85, clip_on=False, marker="*", s=155, color=INK, label="Goal", zorder=5)
     axes[0].legend(loc="lower left", frameon=False)
     axes[1].set_xticks([97, 98, 99, 100])
-    fig.savefig(OUT / "precision_recall.png", dpi=160)
+    fig.savefig(OUT / "precision-recall-by-run.png", dpi=160)
     plt.close(fig)
 
 
