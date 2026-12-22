@@ -29,25 +29,29 @@ We split [DeepPCB](https://github.com/tangsanli5201/DeepPCB) by image pair, keep
 
 Only 3,117 of the 50,000 test cells contained defects. Calling every cell clean gives **93.77% accuracy** and misses every defect. Flagging every cell catches them all but leaves the inspector with 46,883 clean cells to check. Our goal was to catch nearly every defective cell while keeping that review list short.
 
+## Four evaluation runs, two trained networks
+
+**What changed between runs 1 and 2?** We kept the trained network and lowered the alert cutoff from **0.50 to 0.245**. For example, a cell scoring 0.30 passes in run 1 and triggers review in run 2. This caught **39 more defective cells** at the cost of **491 more false alarms**.
+
 ![Precision and recall for two simple rules, the first network at two cutoffs, its 8-bit version and the final network](reports/figures/progress.png)
 
 | Test checkpoint | Precision | Recall | Missed cells | False alarms |
 |---|---:|---:|---:|---:|
 | Call every cell clean | Undefined¹ | 0% | 3,117 | 0 |
 | Flag every cell | 6.23% | 100% | 0 | 46,883 |
-| First network · 0.50 cutoff | 74.70% | 97.40% | 81 | 1,028 |
-| Same network · 0.245 cutoff | 66.94% | 98.65% | 42 | 1,519 |
-| 8-bit version · 0.245 cutoff | 66.59% | 98.62% | 43 | 1,542 |
-| **Final network · full images** | **71.72%** | **99.58%** | **13** | **1,224** |
+| Run 1 · Patch model (0.50) | 74.70% | 97.40% | 81 | 1,028 |
+| Run 2 · Lower cutoff (0.245) | 66.94% | 98.65% | 42 | 1,519 |
+| Run 3 · 8-bit model (0.245) | 66.59% | 98.62% | 43 | 1,542 |
+| **Run 4 · Full-image model** | **71.72%** | **99.58%** | **13** | **1,224** |
 
 ¹ Precision divides correct flags by all flags. The first rule makes no flags.
 
 ## How we got there
 
 1. **Learn from small patches.** We trained a convolutional neural network (CNN) in PyTorch to compare each patch with its reference. At a conventional cutoff of 0.50, it missed 81 defective cells.
-2. **Catch more defects.** We counted a miss as 20 times as costly as a false alarm when choosing a cutoff on validation data. Lowering it to 0.245 caught 39 more defective test cells but added 491 false alarms.
-3. **Process more patches per second.** Converting the first network to 8-bit arithmetic increased throughput **1.84×** in Docker. It missed one additional cell.
-4. **Look across grid lines.** On validation images, 338 of 474 false alarms bordered a defective cell. A cropped patch hides how a copper trace continues across that boundary. We trained a second CNN on complete image pairs so it could see both sides. At 99.03% validation recall, it produced 360 false alarms versus 819 for the first 8-bit network with its cutoff adjusted to match that recall. We selected the second CNN for testing.
+2. **Catch more defects.** We counted a miss as 20 times as costly as a false alarm when choosing a cutoff on validation data. That weighting favored a lower cutoff.
+3. **Process more patches per second.** Converting the first network to 8-bit arithmetic increased throughput **1.84×** in Docker. At the same 0.245 cutoff, it missed one more cell and raised 23 more false alarms than run 2.
+4. **Look across grid lines.** On validation images, 338 of 474 false alarms bordered a defective cell. A cropped patch hides how a copper trace continues across that boundary. We trained a second CNN on complete image pairs so it could see both sides. At 99.03% validation recall, it produced 360 false alarms versus 819 for the first 8-bit network with its cutoff adjusted to match that recall. On the test set, run 4 missed 30 fewer defective cells and raised 318 fewer false alarms than run 3.
 
 Several choices changed together, including the training objective. We measured their combined effect. [See all validation experiments](reports/precision_experiment.md#model-selection).
 
@@ -55,7 +59,7 @@ Several choices changed together, including the training objective. We measured 
 
 ![Precision versus recall across cutoffs, with a close-up from 97 to 100 percent recall](reports/figures/precision_recall.png)
 
-Each dot marks a tested setting from the table. Moving right catches more defective cells. Moving up makes a larger share of flags correct. The star marks our stretch goal of **85% precision at 99.58% recall**. No curve reaches it. With 3,104 correct flags, we would need to eliminate at least **677 false alarms**. We used these test curves to describe performance after selection.
+Runs 1 and 2 appear as two dots on the same blue curve because they use the same scores. Moving right catches more defective cells. Moving up makes a larger share of flags correct. The star marks our stretch goal of **85% precision at 99.58% recall**. No curve reaches it. With 3,104 correct flags, we would need to eliminate at least **677 false alarms**. We used these test curves to describe performance after selection.
 
 **What this means for review.** Both models flagged all 500 test boards. Every board had a defect, so we cannot estimate how often a clean board would go to review. The 8-bit model remains the software default pending tests on clean boards, new layouts and end-to-end inspection time.
 
@@ -65,7 +69,7 @@ Each dot marks a tested setting from the table. Moving right catches more defect
 
 We trained both networks in **PyTorch** and exported their weights and operations to **Open Neural Network Exchange (ONNX)**. This portable format lets ONNX Runtime run the models on a CPU without installing PyTorch for inference.
 
-| Specification | First CNN · independent patches | Final CNN · complete images |
+| Specification | Patch CNN · runs 1–3 | Full-image CNN · run 4 |
 |---|---|---|
 | Input per example | 3 × 64 × 64 · reference, inspected patch, signed difference | 4 × 160 × 160 per view · same channels plus absolute difference |
 | Network | 8 depthwise separable blocks, global average pooling, linear classifier | 5 convolution blocks, 1 × 1 scoring layer, max pooling |

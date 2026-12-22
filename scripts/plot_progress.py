@@ -63,10 +63,10 @@ def main(data):
     stages = {
         "Call all clean": np.zeros_like(y),
         "Flag every cell": np.ones_like(y),
-        "First CNN · 0.50": fp >= cuts["default_050"],
-        "First CNN · 0.245": fp >= cut,
-        "8-bit CNN · 0.245": q >= cut,
-        "Full images": final >= last,
+        "Run 1 · Patch model (0.50)": fp >= cuts["default_050"],
+        "Run 2 · Lower cutoff (0.245)": fp >= cut,
+        "Run 3 · 8-bit model (0.245)": q >= cut,
+        "Run 4 · Full-image model": final >= last,
     }
     rows = {name: measures(y, flags) for name, flags in stages.items()}
     vals = list(rows.values())
@@ -95,7 +95,7 @@ def draw(rows, y, fp, q, final):
     )
 
     def panels():
-        fig, axes = plt.subplots(1, 2, figsize=(11, 4.4), layout="constrained")
+        fig, axes = plt.subplots(1, 2, figsize=(12, 4.6), layout="constrained")
         for ax in axes:
             ax.spines[:].set_visible(False)
             ax.tick_params(length=0, pad=7)
@@ -128,9 +128,9 @@ def draw(rows, y, fp, q, final):
     plt.close(fig)
     fig, axes = panels()
     for scores, label, color, style, indices in [
-        (fp, "First CNN", BLUE, "-", [2, 3]),
-        (q, "8-bit CNN", GOLD, "--", [4]),
-        (final, "Full images", GREEN, "-", [5]),
+        (fp, "Runs 1–2 · Patch model", BLUE, "-", [2, 3]),
+        (q, "Run 3 · 8-bit model", GOLD, "--", [4]),
+        (final, "Run 4 · Full-image model", GREEN, "-", [5]),
     ]:
         p, r, _ = precision_recall_curve(y, scores, drop_intermediate=True)
         for ax in axes:
@@ -144,6 +144,20 @@ def draw(rows, y, fp, q, final):
                     edgecolor="white",
                     zorder=4,
                 )
+    # Separate nearby operating points in the high-recall panel.
+    offsets = [(25, -24), (25, 23), (-34, -24), (-24, -26)]
+    for run, (row, offset) in enumerate(zip(vals[2:], offsets), 1):
+        axes[1].annotate(
+            f"Run {run}",
+            (row["recall"], row["precision"]),
+            xytext=offset,
+            textcoords="offset points",
+            ha="center",
+            va="center",
+            weight="bold",
+            fontsize=10,
+            arrowprops={"arrowstyle": "-", "color": INK, "shrinkB": 4},
+        )
     for ax, title, left, bottom in zip(
         axes, ["All thresholds", "High recall · detail"], [0, 97], [0, 40]
     ):

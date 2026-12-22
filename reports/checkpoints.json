@@ -13,28 +13,28 @@
     "missed": 0,
     "false_alerts": 46883
   },
-  "First CNN \u00b7 0.50": {
+  "Run 1 \u00b7 Patch model (0.50)": {
     "precision": 74.70472440944881,
     "recall": 97.40134744947065,
     "accuracy": 97.782,
     "missed": 81,
     "false_alerts": 1028
   },
-  "First CNN \u00b7 0.245": {
+  "Run 2 \u00b7 Lower cutoff (0.245)": {
     "precision": 66.93513278188942,
     "recall": 98.65255052935515,
     "accuracy": 96.878,
     "missed": 42,
     "false_alerts": 1519
   },
-  "8-bit CNN \u00b7 0.245": {
+  "Run 3 \u00b7 8-bit model (0.245)": {
     "precision": 66.5944540727903,
     "recall": 98.6204683991017,
     "accuracy": 96.83,
     "missed": 43,
     "false_alerts": 1542
   },
-  "Full images": {
+  "Run 4 \u00b7 Full-image model": {
     "precision": 71.71903881700554,
     "recall": 99.58293230670516,
     "accuracy": 97.526,
