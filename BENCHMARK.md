@@ -55,7 +55,7 @@ Three metrics are shown below:
 
 All three curves sit almost directly on top of one another across every cutoff (overall separation score `0.9943` for 32-bit vs. `0.9941` for 8-bit, where `1.000` is perfect).
 
-**Camera-jitter stress check:** On `10,000` test cells perturbed with extra `±1 pixel` shift, `±8%` brightness drift, and sensor noise, both 32-bit and 8-bit models kept the exact same **1.46% escape rate** (`4.13%` vs. `4.11%` overkill).
+**Synthetic shift and brightness check:** On `10,000` test cells perturbed in software with a `±1 pixel` shift, `±8%` brightness change, and Gaussian noise, both 32-bit and 8-bit patch models kept the exact same **1.46% escape rate** (`4.13%` vs. `4.11%` overkill).
 
 <details>
 <summary><strong>More visuals:</strong> 6-defect confusion matrix & sample inspection gallery</summary>
