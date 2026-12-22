@@ -1,0 +1,35 @@
+{
+  "selected": "cnn",
+  "test_images": 500,
+  "defective_tiles": 3117,
+  "baseline": {
+    "cut": 0.245,
+    "precision": 0.665944540727903,
+    "recall": 0.986204683991017,
+    "missed": 43,
+    "false_alerts": 1542,
+    "boards_flagged": 500,
+    "boards_with_true_alert": 500
+  },
+  "candidate": {
+    "cut": -2.1383867263793945,
+    "precision": 0.7171903881700554,
+    "recall": 0.9958293230670516,
+    "missed": 13,
+    "false_alerts": 1224,
+    "boards_flagged": 500,
+    "boards_with_true_alert": 500
+  },
+  "recovered": 36,
+  "new_misses": 6,
+  "paired_bootstrap_95": {
+    "precision_pp": [
+      2.8658145577669916,
+      7.305863532711239
+    ],
+    "recall_pp": [
+      0.5723324947923878,
+      1.394169835234474
+    ]
+  }
+}
