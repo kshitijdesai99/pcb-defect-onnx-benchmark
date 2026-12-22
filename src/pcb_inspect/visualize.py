@@ -91,8 +91,8 @@ def plot_onnx_benchmark_bars(results: dict, out_path: Path) -> None:
     bars = axes[1].bar(x, boards_s, color=colors, width=0.55)
     axes[1].set_xticks(x)
     axes[1].set_xticklabels(labels)
-    axes[1].set_ylabel("Throughput (640x640 Boards / sec, higher is better)")
-    axes[1].set_title("Batch=32 Inspection Throughput")
+    axes[1].set_ylabel("Inference Rate (100-tile equiv. / sec)")
+    axes[1].set_title("Batch=32 Model Throughput")
     axes[1].set_ylim(0, max(boards_s) * 1.16)
     axes[1].grid(axis="y", linestyle="--", alpha=0.35)
     for bar, val in zip(bars, boards_s):
