@@ -1,4 +1,4 @@
-# PCB inspection with ONNX
+# PCB inspection with ONNX inference
 
 Compare a printed circuit board with its defect-free reference. **If any cell looks defective, send the board for human review.**
 
