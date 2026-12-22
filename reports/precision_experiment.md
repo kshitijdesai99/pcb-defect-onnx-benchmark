@@ -1,4 +1,4 @@
-# Reproduce the whole-board CNN
+# Reproduce the full-image inspection experiment
 
 Run from the repository root with Python 3.11 and uv. The saved [selection](precision_selection.json) fixes the model and threshold. Evaluation uses both the supplied FP32 CNN and the INT8 QOperator baseline.
 
@@ -11,6 +11,32 @@ python scripts/precision_experiment.py evaluate
 ```
 
 Expect 13 misses and 1,224 false alerts in [the test report](precision_test.json). The ONNX input packs four rotations in a single batch. Preprocessing, inverse rotation, averaging and thresholding run outside the graph.
+
+## Model selection
+
+We compared candidates on 152 validation pairs. Each row below uses its own cutoff to reach 99.03% recall (10 missed cells). The [full selection report](precision_selection.json) includes all candidates and exact cutoffs.
+
+| Candidate | Precision | False alarms |
+|---|---:|---:|
+| Original tile model with adjusted cutoff | 55.51% | 819 |
+| Tree classifier using overlapping regions | 62.01% | 626 |
+| CNN trained to locate defect centers | 56.12% | 799 |
+| Average of center and cell CNN scores | 69.05% | 458 |
+| **CNN trained to classify cells from full images** | **73.95%** | **360** |
+
+The test comparison uses the original model’s default cutoff of 0.245, chosen with a missed cell weighted 20 times more heavily than a false alarm. The experimental cutoff applies to the average raw score across rotations. The two models use different score scales.
+
+## Training configuration
+
+| Decision | Setting and rationale |
+|---|---|
+| Image preparation | Treat pixels above 127 as bright and the rest as dark to ignore small variations within each group. Stack the reference, inspected image, reference minus inspected image and absolute difference. Average each channel over 4 × 4 blocks. |
+| Local context | Five successive 3 × 3 convolutions let each score use an 11 × 11 neighborhood in the reduced image. Using 16 filters per layer limits computation. |
+| Labels and loss | Train against the 10 × 10 grid derived from annotated boxes. Weighted binary cross-entropy gives positive cells a weight of 4 to account for rare defects. |
+| Orientation | Random quarter turns and vertical flips expose the network to different trace directions. |
+| Optimization | Train for 24 epochs in batches of 16 pairs. AdamW uses a cosine schedule from 0.003 toward 0.0002 for smaller updates late in training. |
+
+The width, loss weight and training schedule were engineering choices. We did not test each setting independently.
 
 ## Repeat model selection
 
