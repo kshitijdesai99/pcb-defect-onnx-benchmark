@@ -8,9 +8,12 @@ source .venv/bin/activate
 python scripts/download_deeppcb.py
 export PYTHONPATH=src OMP_NUM_THREADS=4
 python scripts/precision_experiment.py evaluate
+python scripts/plot_progress.py
 ```
 
 Expect 13 misses and 1,224 false alerts in [the test report](precision_test.json). The ONNX input packs four rotations in a single batch. Preprocessing, inverse rotation, averaging and thresholding run outside the graph.
+
+The plot script scores the first FP32 model on the same test cells, checks label alignment and verifies the 8-bit and final counts against the test report. It writes [checkpoint metrics](checkpoints.json) and both README charts. The curves sweep test scores for visualization only.
 
 ## Model selection
 

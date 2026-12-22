@@ -4,23 +4,13 @@ A printed circuit board (PCB) connects electronic components through thin copper
 
 **Where should an inspector look?** We compare a board image with a defect-free example of the same design and mark suspicious areas on a 10 × 10 grid. A single flag sends the board for human review.
 
-On 500 test images, the new model **reduced missed defective cells from 43 to 13** while also **cutting false alarms from 1,542 to 1,224**.
+**Result** — We found **3,104 of 3,117 defective cells (99.58% recall)**. Of the 4,328 cells we flagged, **71.72% contained a defect (precision)**. Inspectors would still need to check 1,224 false alarms.
 
 ![PCB inspection walkthrough showing a notch in a copper trace, six correct flags and one false alarm](reports/pcb-inspection.gif)
 
 [Run the experiment](reports/precision_experiment.md) · [Benchmark the original model](BENCHMARK.md)
 
-## Why we changed what the model sees
-
-**1. Start with small patches.** The original model checks each 64 × 64 patch independently and can identify six defect types. When a trace crosses a patch boundary, the model cannot see how it continues on the other side.
-
-**2. Test a more sensitive setting.** Lowering the alert threshold caught eight more defective cells on validation but added 345 false alarms. At the original threshold, 338 of 474 false alarms bordered a labeled defect. Could seeing both sides of a boundary help?
-
-**3. Train on complete image pairs.** We used PyTorch to train a convolutional neural network (CNN) to recognize patterns such as a notch in a trace. It sees the complete board image and reference together and predicts whether each of 100 cells contains a defect. At the same 99.03% validation recall, it raised 360 false alarms versus 819 for the adjusted original model. We selected it for testing.
-
-**4. Run the trained model outside PyTorch.** We exported its learned weights and operations to Open Neural Network Exchange (ONNX), a portable model format. ONNX Runtime loads that file and makes predictions on a CPU. We [measured speed separately](#did-exporting-the-model-make-it-faster).
-
-## From two images to 100 decisions
+## Final model at a glance
 
 | Stage | Dimensions | What the model uses or returns |
 |---|---|---|
@@ -35,27 +25,60 @@ We split [DeepPCB](https://github.com/tangsanli5201/DeepPCB) by image pair, keep
 |:---:|:---:|:---:|
 | **848 pairs** · learn patterns | **152 pairs** · select model and cutoff | **500 pairs** · measure performance |
 
-## Results on 50,000 test cells
+## What would happen without a model?
 
-| Model | Recall | Precision | Missed cells | False alarms |
+Only 3,117 of the 50,000 test cells contained defects. Calling every cell clean gives **93.77% accuracy** and misses every defect. Flagging every cell catches them all but leaves the inspector with 46,883 clean cells to check. Our goal was to catch nearly every defective cell while keeping that review list short.
+
+![Precision and recall for two simple rules, the first network at two cutoffs, its 8-bit version and the final network](reports/figures/progress.png)
+
+| Test checkpoint | Precision | Recall | Missed cells | False alarms |
 |---|---:|---:|---:|---:|
-| Original · INT8 tiles, default cutoff | 98.62% | 66.59% | 43 | 1,542 |
-| **Experiment · FP32 full images** | **99.58%** | **71.72%** | **13** | **1,224** |
+| Call every cell clean | Undefined¹ | 0% | 3,117 | 0 |
+| Flag every cell | 6.23% | 100% | 0 | 46,883 |
+| First network · 0.50 cutoff | 74.70% | 97.40% | 81 | 1,028 |
+| Same network · 0.245 cutoff | 66.94% | 98.65% | 42 | 1,519 |
+| 8-bit version · 0.245 cutoff | 66.59% | 98.62% | 43 | 1,542 |
+| **Final network · full images** | **71.72%** | **99.58%** | **13** | **1,224** |
 
-- **Recall** — The experiment found 3,104 of 3,117 defective cells.
-- **Precision** — Of 4,328 flagged cells, 3,104 were defective. Reaching 85% with the same number of correct flags would require 677 fewer false alarms.
+¹ Precision divides correct flags by all flags. The first rule makes no flags.
 
-Several design choices changed together, so these results measure the combined effect.
+## How we got there
 
-Both systems flagged all 500 test boards. Every board had a defect, so we cannot estimate how often a clean board would go to review. The INT8 model remains the default pending tests on clean boards, new layouts and end-to-end inspection time.
+1. **Learn from small patches.** We trained a convolutional neural network (CNN) in PyTorch to compare each patch with its reference. At a conventional cutoff of 0.50, it missed 81 defective cells.
+2. **Catch more defects.** We counted a miss as 20 times as costly as a false alarm when choosing a cutoff on validation data. Lowering it to 0.245 caught 39 more defective test cells but added 491 false alarms.
+3. **Process more patches per second.** Converting the first network to 8-bit arithmetic increased throughput **1.84×** in Docker. It missed one additional cell.
+4. **Look across grid lines.** On validation images, 338 of 474 false alarms bordered a defective cell. A cropped patch hides how a copper trace continues across that boundary. We trained a second CNN on complete image pairs so it could see both sides. At 99.03% validation recall, it produced 360 false alarms versus 819 for the first 8-bit network with its cutoff adjusted to match that recall. We selected the second CNN for testing.
 
-[Validation comparison](reports/precision_experiment.md#model-selection) · [Test counts](reports/precision_test.json) · [Download the experimental model](artifacts/context_cnn.onnx)
+Several choices changed together, including the training objective. We measured their combined effect. [See all validation experiments](reports/precision_experiment.md#model-selection).
+
+### Could a different cutoff reach 85% precision?
+
+![Precision versus recall across cutoffs, with a close-up from 97 to 100 percent recall](reports/figures/precision_recall.png)
+
+Each dot marks a tested setting from the table. Moving right catches more defective cells. Moving up makes a larger share of flags correct. The star marks our stretch goal of **85% precision at 99.58% recall**. No curve reaches it. With 3,104 correct flags, we would need to eliminate at least **677 false alarms**. We used these test curves to describe performance after selection.
+
+**What this means for review.** Both models flagged all 500 test boards. Every board had a defect, so we cannot estimate how often a clean board would go to review. The 8-bit model remains the software default pending tests on clean boards, new layouts and end-to-end inspection time.
+
+[Checkpoint data](reports/checkpoints.json) · [Test report](reports/precision_test.json) · [Final model](artifacts/context_cnn.onnx)
+
+## What we trained
+
+We trained both networks in **PyTorch** and exported their weights and operations to **Open Neural Network Exchange (ONNX)**. This portable format lets ONNX Runtime run the models on a CPU without installing PyTorch for inference.
+
+| Specification | First CNN · independent patches | Final CNN · complete images |
+|---|---|---|
+| Input per example | 3 × 64 × 64 · reference, inspected patch, signed difference | 4 × 160 × 160 per view · same channels plus absolute difference |
+| Network | 8 depthwise separable blocks, global average pooling, linear classifier | 5 convolution blocks, 1 × 1 scoring layer, max pooling |
+| Output | 7 scores per patch · clean or one of six defect types | 10 × 10 scores per view · one per cell |
+| Alert score | 1 minus the probability of clean | Mean raw score across four aligned views |
+| Training loss | Weighted cross-entropy · defect weight 2.5, label smoothing 0.02 | Binary cross-entropy · defect weight 4 |
+| AdamW training | 22 epochs · batch of 128 patches · initial learning rate 0.002 | 24 epochs · batch of 16 pairs · initial learning rate 0.003 |
 
 ## Did exporting the model make it faster?
 
 On an Apple M4 Pro, the same trained network took **6.87 ms in PyTorch** and **7.90 ms in ONNX Runtime** per image pair. ONNX Runtime took about **15% longer** on this CPU. The [timing comparison](reports/precision_experiment.md#compare-cpu-inference) covers only the network calculation.
 
-The **1.84× throughput gain** in the [original Docker benchmark](BENCHMARK.md) came from a different change. We reduced the original model’s numerical precision from 32-bit floating point to 8-bit integers. Both versions ran in ONNX Runtime. The faster version missed one additional defective cell.
+The [8-bit throughput test](BENCHMARK.md) compared two versions of the first network inside ONNX Runtime. It measured the effect of reducing numerical precision from 32-bit floating point to 8-bit integers.
 
 ## How a prediction becomes a review decision
 
