@@ -1,19 +1,13 @@
-.PHONY: download train export benchmark visualize docker-build docker-bench test lint
+.PHONY: download train quantize docker-build docker-bench test lint
 
 download:
 	uv run python scripts/download_deeppcb.py
 
 train:
-	uv run python -m pcb_inspect.train --config configs/default.yaml
+	uv run python -m pcb_inspect.model
 
-export:
-	uv run python -m pcb_inspect.export_onnx --config configs/default.yaml
-
-benchmark:
-	uv run python -m pcb_inspect.benchmark --config configs/default.yaml --mode full
-
-visualize:
-	uv run python -m pcb_inspect.visualize --config configs/default.yaml --results reports/benchmark_results_docker.json
+quantize:
+	uv run python -m pcb_inspect.benchmark quantize
 
 docker-build:
 	docker build -t pcb-defect-onnx-benchmark:latest .
@@ -23,9 +17,7 @@ docker-bench: docker-build
 		-v "$(PWD)/data/raw/DeepPCB:/app/data/raw/DeepPCB:ro" \
 		-v "$(PWD)/reports:/app/reports" \
 		pcb-defect-onnx-benchmark:latest \
-		--config configs/default.yaml \
-		--mode full \
-		--output /app/reports/benchmark_results_docker.json
+		benchmark --mode full --output /app/reports/context_int8_docker.json
 
 test:
 	uv run pytest -v

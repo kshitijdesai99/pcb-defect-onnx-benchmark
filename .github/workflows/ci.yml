@@ -16,18 +16,16 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: uv sync --extra train --extra dev
+        run: uv sync --extra dev
 
       - name: Lint with ruff
         run: uv run ruff check src tests scripts
 
-      - name: Run unit & ONNX parity tests
+      - name: Run unit & ONNX tests
         run: uv run pytest -v
 
-      - name: Build Docker image & run synthetic ONNX FP32 vs INT8 smoke benchmark
+      - name: Build Docker image & run synthetic full-image FP32 vs INT8 smoke benchmark
         run: |
           docker build -t pcb-defect-onnx-benchmark:ci .
           docker run --rm pcb-defect-onnx-benchmark:ci \
-            --config configs/default.yaml \
-            --mode synthetic \
-            --output /tmp/ci_smoke.json
+            benchmark --mode synthetic --output /tmp/ci_smoke.json

@@ -1,138 +1,119 @@
 # Detecting defects on printed circuit boards
 
-A printed circuit board (PCB) connects electronic components through thin copper paths called traces. A gap can break a connection. A sliver of extra copper can connect two paths that should stay separate.
+A printed circuit board (PCB) connects electronic components through thin copper paths called traces. A gap can break a connection. A sliver of extra copper can join two paths that should stay separate.
 
-**Where should an inspector look?** We compare a board image with a defect-free example of the same design and mark suspicious areas on a 10 × 10 grid. A single flag sends the board for human review.
+**Where should an inspector look?** We compare an inspected board photo against a defect-free reference image of the same design using a full-image **convolutional neural network (CNN)** and flag suspicious cells on a 10 × 10 grid for human review.
 
-**Result** — We found **3,104 of 3,117 defective cells (99.58% recall)**. Of the 4,328 cells we flagged, **71.72% contained a defect (precision)**. Inspectors would still need to check 1,224 false alarms.
+**Result (500 unseen DeepPCB test boards, 50,000 grid cells):**
+- **32-bit ONNX model (`FP32`, `40.5 KB`):** Caught **3,104 of 3,117 defective cells** (**99.58% recall**, `0.42%` escape rate, `13` missed) at **71.72% precision** (`1,224` false alarms) in `7.72 ms` per board pair on 4 CPU cores.
+- **8-bit ONNX model (`INT8`, `15.0 KB`–`19.7 KB`):** Kept the **exact same 99.58% recall (`13` missed)** and **71.65% precision** (`1,228` false alarms — 4 extra across 50,000 cells), while running **2.37× faster** on 4 CPU cores (`3.26 ms` per board pair), **2.62× faster** on 1 CPU core (`10.95 ms`), **2.7× smaller**, and using **12% less memory** inside a CPU-only Docker container.
 
-![DeepPCB image 90100051. Compare a broken trace with the reference, follow it across the grid and check 12 flags against the labels.](reports/full-grid-inspection.gif)
+![Full-image PCB inspection walkthrough showing a broken copper trace, true flags, and verified review cells](reports/full-grid-inspection.gif)
 
-[Run the experiment](reports/precision_experiment.md) · [Benchmark the original model](BENCHMARK.md)
+[Full 8-bit Docker benchmark](BENCHMARK.md) · [Saved Docker results](reports/context_int8_docker.json)
 
-## Final model at a glance
+---
+
+## Model at a glance
 
 | Stage | Dimensions | What the model uses or returns |
 |---|---|---|
-| Source | 2 images, 640 × 640 pixels each | Aligned grayscale reference and inspected image |
-| ONNX input | `4 × 4 × 160 × 160` | Four rotations, each with the two images and two maps showing changes |
-| ONNX output | `4 × 1 × 10 × 10` | One grid of raw scores per rotation |
-| Final result | `10 × 10` | Defect or clean for each 64 × 64 region of the original image |
+| Source images | 2 images, `640 × 640` pixels each | Aligned grayscale reference and inspected board |
+| Model input | `4 × 4 × 160 × 160` | Four rotations (`0°`, `90°`, `180°`, `270°`), each with 4 channels: reference, inspected, signed diff, absolute diff |
+| Model output | `4 × 1 × 10 × 10` | One 10 × 10 grid of raw defect scores per rotation |
+| Final decision | `10 × 10` grid | Average the four aligned grids; any cell at or above cutoff sends the board for human review |
 
-We split [DeepPCB](https://github.com/tangsanli5201/DeepPCB) by image pair, keeping all 100 cells from each pair together.
+We split [DeepPCB](https://github.com/tangsanli5201/DeepPCB) strictly by board pair so cells from the same board never cross splits. Calibration for 8-bit conversion and alert cutoff selection used validation boards only.
 
-| Training | Validation | Test |
+| Training | Validation | Held-out test |
 |:---:|:---:|:---:|
-| **848 pairs** · learn patterns | **152 pairs** · select model and cutoff | **500 pairs** · measure performance |
+| **848 boards** · learn defect patterns | **152 boards** · set alert cutoff & 8-bit calibration | **500 boards** · measure final performance |
 
-## What would happen without a model?
+---
 
-Only 3,117 of the 50,000 test cells contained defects. Calling every cell clean gives **93.77% accuracy** and misses every defect. Flagging every cell catches them all but leaves the inspector with 46,883 clean cells to check. Our goal was to catch nearly every defective cell while keeping that review list short.
+## Why accuracy alone misleads here
 
-## Four evaluation runs, two trained networks
+Only **3,117 of 50,000 test cells** contained defects.
+- Calling every cell clean gets **93.77% accuracy** and misses **100% of defects**.
+- Flagging every cell catches all defects, but leaves **46,883 false alarms** (`6.23%` precision).
 
-**What changed between runs 1 and 2?** We kept the trained network and lowered the alert cutoff from **0.50 to 0.245**. For example, a cell scoring 0.30 passes in run 1 and triggers review in run 2. This caught **39 more defective cells** at the cost of **491 more false alarms**.
+Our goal is to catch nearly every defective cell (**high recall / low escape rate**) while keeping the human review list short (**high precision**).
 
-![Precision and recall for two simple rules, runs 1–2 at two cutoffs, run 3 with 8-bit arithmetic and run 4 with full images](reports/figures/evaluation-runs.png)
+---
 
-| Test checkpoint | Precision | Recall | Missed cells | False alarms |
-|---|---:|---:|---:|---:|
-| Call every cell clean | Undefined¹ | 0% | 3,117 | 0 |
-| Flag every cell | 6.23% | 100% | 0 | 46,883 |
-| Run 1 · Patch model (0.50) | 74.70% | 97.40% | 81 | 1,028 |
-| Run 2 · Lower cutoff (0.245) | 66.94% | 98.65% | 42 | 1,519 |
-| Run 3 · 8-bit model (0.245) | 66.59% | 98.62% | 43 | 1,542 |
-| **Run 4 · Full-image model** | **71.72%** | **99.58%** | **13** | **1,224** |
+## Apples-to-apples comparison: 32-bit vs. 8-bit ONNX in Docker
 
-¹ Precision divides correct flags by all flags. The first rule makes no flags.
+Both models below are the **exact same trained full-image CNN**, exported from PyTorch to **Open Neural Network Exchange (ONNX)** format and timed inside a lean CPU-only Docker container (`python:3.11-slim`, Linux ARM64, 4 virtual CPU cores, zero PyTorch installed).
 
-## How we got there
+- **Quantized Operator (`QOperator`):** Swaps 32-bit layers directly for 8-bit CPU integer layers (smallest file: `15.0 KB`).
+- **Quantize–Dequantize (`QDQ`):** Wraps standard layers with quantize/dequantize markers that ONNX Runtime fuses into 8-bit math at runtime (`19.7 KB`, fastest on 4 cores and portable across hardware engines).
 
-1. **Learn from small patches.** We trained a convolutional neural network (CNN) in PyTorch to compare each patch with its reference. At a conventional cutoff of 0.50, it missed 81 defective cells.
-2. **Catch more defects.** We counted a miss as 20 times as costly as a false alarm when choosing a cutoff on validation data. That weighting favored a lower cutoff.
-3. **Process more patches per second.** Converting the first network to 8-bit arithmetic increased throughput **1.84×** in Docker. At the same 0.245 cutoff, it missed one more cell and raised 23 more false alarms than run 2.
-4. **Look across grid lines.** On validation images, 338 of 474 false alarms bordered a defective cell. A cropped patch hides how a copper trace continues across that boundary. We trained a second CNN on complete image pairs so it could see both sides. At 99.03% validation recall, it produced 360 false alarms versus 819 for the first 8-bit network with its cutoff adjusted to match that recall. On the test set, run 4 missed 30 fewer defective cells and raised 318 fewer false alarms than run 3.
+| Model format | File size | 4-core time / board *(speedup)* | 1-core time / board *(speedup)* | Peak memory | Recall *(missed)* | Precision *(false alarms)* |
+|---|---:|---:|---:|---:|---:|---:|
+| **32-bit decimal (`FP32`)** | `40.5 KB` | `7.72 ms` *(1.00×)* | `28.73 ms` *(1.00×)* | `124.8 MB` | `99.58%` *(13)* | `71.72%` *(1,224)* |
+| **8-bit Quantized Operator (`INT8 QOperator`)** | **`15.0 KB`** *(2.7×)* | `3.28 ms` *(2.36×)* | `11.10 ms` *(2.59×)* | **`109.6 MB`** *(-12%)* | **`99.58%`** *(13)* | `71.65%` *(1,228)* |
+| **8-bit Quantize–Dequantize (`INT8 QDQ`)** | `19.7 KB` *(2.1×)* | **`3.26 ms`** *(2.37×)* | **`10.95 ms`** *(2.62×)* | **`109.6 MB`** *(-12%)* | **`99.58%`** *(13)* | `71.65%` *(1,228)* |
 
-Several choices changed together, including the training objective. We measured their combined effect. [See all validation experiments](reports/precision_experiment.md#model-selection).
+![Full-image CNN 32-bit versus 8-bit ONNX latency, throughput, and file size](reports/figures/full_image_int8_benchmark.png)
 
-### Could a different cutoff reach 85% precision?
+> **Scope note:** Every test board in DeepPCB contains at least one defect, so the healthy-board false alarm rate is **unknown** and must be measured on clean production boards before allowing automatic passes. Timing measures ONNX Runtime model execution on synthetic 4-rotation inputs only and excludes camera capture, alignment, preprocessing, and reviewer time.
 
-![Precision versus recall across cutoffs, with a close-up from 97 to 100 percent recall](reports/figures/precision-recall-by-run.png)
-
-Runs 1 and 2 appear as two dots on the same blue curve because they use the same scores. Moving right catches more defective cells. Moving up makes a larger share of flags correct. The star marks our stretch goal of **85% precision at 99.58% recall**. No curve reaches it. With 3,104 correct flags, we would need to eliminate at least **677 false alarms**. We used these test curves to describe performance after selection.
-
-**What this means for review.** Both models flagged all 500 test boards. Every board had a defect, so we cannot estimate how often a clean board would go to review. The 8-bit model remains the software default pending tests on clean boards, new layouts and end-to-end inspection time.
-
-[Checkpoint data](reports/checkpoints.json) · [Test report](reports/precision_test.json) · [Final model](artifacts/context_cnn.onnx)
-
-## What we trained
-
-We trained both networks in **PyTorch** and exported their weights and operations to **Open Neural Network Exchange (ONNX)**. This portable format lets ONNX Runtime run the models on a CPU without installing PyTorch for inference.
-
-| Specification | Patch CNN · runs 1–3 | Full-image CNN · run 4 |
-|---|---|---|
-| Input per example | 3 × 64 × 64 · reference, inspected patch, signed difference | 4 × 160 × 160 per view · same channels plus absolute difference |
-| Network | 8 depthwise separable blocks, global average pooling, linear classifier | 5 convolution blocks, 1 × 1 scoring layer, max pooling |
-| Output | 7 scores per patch · clean or one of six defect types | 10 × 10 scores per view · one per cell |
-| Alert score | 1 minus the probability of clean | Mean raw score across four aligned views |
-| Training loss | Weighted cross-entropy · defect weight 2.5, label smoothing 0.02 | Binary cross-entropy · defect weight 4 |
-| AdamW training | 22 epochs · batch of 128 patches · initial learning rate 0.002 | 24 epochs · batch of 16 pairs · initial learning rate 0.003 |
-
-## Did exporting the model make it faster?
-
-On an Apple M4 Pro, the same trained network took **6.87 ms in PyTorch** and **7.90 ms in ONNX Runtime** per image pair. ONNX Runtime took about **15% longer** on this CPU. The [timing comparison](reports/precision_experiment.md#compare-cpu-inference) covers only the network calculation.
-
-The [8-bit throughput test](BENCHMARK.md) compared two versions of the first network inside ONNX Runtime. It measured the effect of reducing numerical precision from 32-bit floating point to 8-bit integers.
+---
 
 ## How a prediction becomes a review decision
 
-Python prepares four rotated views of the image pair. After ONNX Runtime scores each view, Python aligns the grids with the original image and averages the four scores for each cell.
+Python resizes the reference and inspected images from `640 × 640` to `160 × 160`, builds four rotated copies (`0°`, `90°`, `180°`, `270°`), runs the CNN across all four unbroken boards in one batch, rotates the output `10 × 10` grids back upright, and averages them.
 
 ```mermaid
 flowchart LR
-    A["Reference and<br/>inspected image"] --> B["Same CNN at<br/>0°, 90°, 180°, 270°"]
-    B --> C["Rotate grids back<br/>Average scores per cell"]
+    A["Reference and<br/>inspected board"] --> B["Full-image CNN at<br/>0°, 90°, 180°, 270°"]
+    B --> C["Rotate 10×10 grids back<br/>Average scores per cell"]
     C --> D{"Any cell at or<br/>above cutoff?"}
-    D -->|Yes| E["Human review"]
+    D -->|Yes| E["Flag for human review"]
     D -->|No| F["No alert"]
 ```
 
 ### Network architecture
 
-For each rotation, the network learns local patterns, scores each location and keeps the strongest score in each cell. Sizes below use channels × height × width.
+Every convolution runs across the **entire unbroken `160 × 160` board** so traces stay connected across grid lines; the `10 × 10` grid is only formed at the very last layer (`MaxPool2d(16)`).
 
 ```mermaid
 flowchart TD
-    A["Two images and two difference maps · 4 × 160 × 160"]
-    A --> B["Five pattern recognition blocks · 16 × 160 × 160<br/>Each uses 3 × 3 convolution, batch normalization and ReLU"]
-    B --> C["One score per location · 1 × 160 × 160<br/>1 × 1 convolution"]
-    C --> D["One score per cell · 1 × 10 × 10<br/>16 × 16 max pooling with stride 16"]
+    A["Full board + two difference maps · 4 × 160 × 160"]
+    A --> B["Five 3 × 3 convolution blocks · 16 × 160 × 160<br/>Conv2d + BatchNorm2d + ReLU (padding 1)"]
+    B --> C["Per-pixel defect score · 1 × 160 × 160<br/>1 × 1 Conv2d"]
+    C --> D["10 × 10 grid score · 1 × 10 × 10<br/>MaxPool2d(16) keeps strongest signal per cell"]
 ```
 
-[Network code](scripts/pcb_context.py) · [Training settings and reproduction steps](reports/precision_experiment.md) · [Evaluation code](scripts/precision_experiment.py)
+[Model code](src/pcb_inspect/model.py) · [8-bit quantization & Docker benchmark](src/pcb_inspect/benchmark.py) · [Saved Docker results](reports/context_int8_docker.json)
+
+---
+
+## Quickstart
+
+```bash
+# 1. Download DeepPCB (~85 MB)
+python3 scripts/download_deeppcb.py
+
+# 2. Build the CPU-only Docker container and run the 32-bit vs. 8-bit benchmark
+make docker-bench
+```
+
+Or run a fast synthetic speed smoke test in Docker without downloading the dataset:
+```bash
+docker build -t pcb-defect-onnx-benchmark:latest .
+docker run --rm pcb-defect-onnx-benchmark:latest benchmark --mode synthetic --output /tmp/smoke.json
+```
+
+---
 
 ## Decision FAQ
 
-1. **How does a defect near a grid line count?**
-
-   A cell is defective if it contains the center of an annotated defect box or at least half its area. In the animation, the gap sits on the boundary between rows 6 and 7 in column 4. The model flags both cells. Only row 6 contains the center of the defect box, and row 7 covers less than half the box, so the second flag counts as a false alarm.
-
-2. **Why include two difference maps?**
-
-   A notch and an extra piece of copper can change brightness in opposite directions. One map keeps that distinction. The other highlights both changes equally.
-
-3. **Why reduce the image size and then keep the strongest score?**
-
-   Averaging each 4 × 4 block reduces the number of locations to process by a factor of 16. Fine details can fade. At the output, max pooling keeps a strong local signal from being diluted by the rest of a clean-looking cell.
-
-4. **Why give defective cells more weight during training?**
-
-   Only 5,740 of 84,800 training cells had defects. We used weighted binary cross-entropy so an equally confident error on a defective cell costs four times as much as one on a clean cell.
-
-5. **Why run the same network at four angles?**
-
-   The same notch can appear on a horizontal or vertical trace. Averaging four views reduces dependence on any one orientation, at the cost of processing four views per pair.
-
-6. **How did we choose the cutoff?**
-
-   We wanted fewer false alarms while catching at least 99% of defective validation cells. We chose the highest raw score cutoff that met that goal, **−2.1384**. The 99.58% recall was measured afterward on the test set.
+1. **Why use a 10 × 10 grid if the CNN sees the whole board?**
+   We do not cut up the board before the CNN. The 10 × 10 grid is formed at the last layer (`MaxPool2d(16)`) so the model points an inspector to the exact row and column to check instead of only saying "this board has a defect somewhere."
+2. **Why include both a signed difference map and an absolute difference map?**
+   Missing copper (open, mousebite, pin-hole) and extra copper (short, spur, spurious copper) shift brightness in opposite directions. Signed difference keeps that polarity; absolute difference highlights both equally.
+3. **Why run the same network at four rotations (`0°`, `90°`, `180°`, `270°`)?**
+   A copper notch can sit on a horizontal or vertical trace. Averaging four rotated views reduces orientation sensitivity.
+4. **How was the alert cutoff chosen?**
+   Strictly on the 152 validation boards, we picked the highest cutoff that kept at least 99% validation recall (`-2.1384` for 32-bit, `-2.1246` for 8-bit) and then evaluated untouched on the 500 test boards.

@@ -1,0 +1,98 @@
+{
+  "environment": {
+    "platform": "Linux-6.8.0-117-generic-aarch64-with-glibc2.41",
+    "machine": "aarch64",
+    "onnxruntime": "1.32.0",
+    "in_docker": true,
+    "cpu_count": 4
+  },
+  "variants": {
+    "fp32": {
+      "size_kb": 40.5,
+      "p50_4t_ms": 7.724,
+      "p95_4t_ms": 7.894,
+      "boards_per_sec_4t": 129.5,
+      "p50_1t_ms": 28.725,
+      "boards_per_sec_1t": 34.8,
+      "peak_rss_mb": 124.8,
+      "test_at_fp32_cut": {
+        "cut": -2.13839,
+        "recall_pct": 99.58,
+        "escape_rate_pct": 0.42,
+        "precision_pct": 71.72,
+        "overkill_rate_pct": 2.61,
+        "missed_cells": 13,
+        "false_alarms": 1224,
+        "boards_flagged": 500
+      },
+      "test_at_own_val_cut": {
+        "cut": -2.13839,
+        "recall_pct": 99.58,
+        "escape_rate_pct": 0.42,
+        "precision_pct": 71.72,
+        "overkill_rate_pct": 2.61,
+        "missed_cells": 13,
+        "false_alarms": 1224,
+        "boards_flagged": 500
+      }
+    },
+    "int8_qop": {
+      "size_kb": 15.0,
+      "p50_4t_ms": 3.279,
+      "p95_4t_ms": 3.443,
+      "boards_per_sec_4t": 305.0,
+      "p50_1t_ms": 11.098,
+      "boards_per_sec_1t": 90.1,
+      "peak_rss_mb": 109.6,
+      "test_at_fp32_cut": {
+        "cut": -2.13839,
+        "recall_pct": 99.58,
+        "escape_rate_pct": 0.42,
+        "precision_pct": 71.65,
+        "overkill_rate_pct": 2.62,
+        "missed_cells": 13,
+        "false_alarms": 1228,
+        "boards_flagged": 500
+      },
+      "test_at_own_val_cut": {
+        "cut": -2.12463,
+        "recall_pct": 99.58,
+        "escape_rate_pct": 0.42,
+        "precision_pct": 71.65,
+        "overkill_rate_pct": 2.62,
+        "missed_cells": 13,
+        "false_alarms": 1228,
+        "boards_flagged": 500
+      }
+    },
+    "int8_qdq": {
+      "size_kb": 19.7,
+      "p50_4t_ms": 3.261,
+      "p95_4t_ms": 3.399,
+      "boards_per_sec_4t": 306.7,
+      "p50_1t_ms": 10.945,
+      "boards_per_sec_1t": 91.4,
+      "peak_rss_mb": 109.6,
+      "test_at_fp32_cut": {
+        "cut": -2.13839,
+        "recall_pct": 99.58,
+        "escape_rate_pct": 0.42,
+        "precision_pct": 71.65,
+        "overkill_rate_pct": 2.62,
+        "missed_cells": 13,
+        "false_alarms": 1228,
+        "boards_flagged": 500
+      },
+      "test_at_own_val_cut": {
+        "cut": -2.12463,
+        "recall_pct": 99.58,
+        "escape_rate_pct": 0.42,
+        "precision_pct": 71.65,
+        "overkill_rate_pct": 2.62,
+        "missed_cells": 13,
+        "false_alarms": 1228,
+        "boards_flagged": 500
+      }
+    }
+  }
+}
