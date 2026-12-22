@@ -1,6 +1,26 @@
 # PCB inspection with ONNX
 
-**Seeing across grid lines helped the CNN catch 30 more defective cells while raising 318 fewer false alarms.** We compared two inspection systems on the same 500 DeepPCB image pairs.
+Compare a printed circuit board with its defect-free reference. **If any cell looks defective, send the board for human review.**
+
+## Whole-board CNN at a glance
+
+| Stage | Size | What it represents |
+|:---|:---|:---|
+| **Image pair** | 2 × 640 × 640 | Inspected board and matching reference |
+| **ONNX input** | `4 × 4 × 160 × 160` | Four rotations, each with the two images and their signed and absolute differences |
+| **ONNX output** | `4 × 1 × 10 × 10` | One grid of raw defect scores per rotation |
+| **Final prediction** | **10 × 10** | Align and average the scores, then classify each of 100 cells as defective or clean |
+
+**DeepPCB · 1,500 image pairs**
+
+| Training | Validation | Test |
+|:---:|:---:|:---:|
+| **848** pairs | **152** pairs | **500** pairs |
+| Learn model weights | Select model and cutoff | Measure precision and recall |
+
+## Results on the same 500 test pairs
+
+The whole-board CNN caught **30 more defective cells** and raised **318 fewer false alarms** than the tile classifier.
 
 | System | Precision | Recall | Missed cells | False alerts |
 |---|---:|---:|---:|---:|
@@ -8,6 +28,8 @@
 | **FP32 whole-board CNN · experiment** | **71.72%** | **99.58%** | **13** | **1,224** |
 
 The CNN caught **3,104 of 3,117 defective cells** (recall). Of its **4,328 alerts**, 3,104 were correct (precision). Reaching 85% precision at that count would require eliminating another 677 false alerts.
+
+> **Review workload** · Both systems flagged all 500 test boards. Every board contained defects, so the healthy-board review rate remains unknown.
 
 ## Why we changed the model
 
@@ -33,8 +55,6 @@ flowchart TD
     C --> D["16×16 max pooling · stride 16"]
     D --> E["10 × 10 × 1 · one raw score per cell"]
 ```
-
-We trained on **848 pairs**, chose the model and cutoff on **152 validation pairs**, then evaluated on **500 separate test pairs**. Both systems flagged all 500 images. Every image contained defects, so the healthy-board review rate remains unknown.
 
 [Reproduce the experiment](reports/precision_experiment.md) · [ONNX model](artifacts/context_cnn.onnx) · [Test results](reports/precision_test.json) · [Original Docker and INT8 benchmark](BENCHMARK.md)
 
