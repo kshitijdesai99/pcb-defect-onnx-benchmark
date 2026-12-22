@@ -6,7 +6,7 @@ A printed circuit board (PCB) connects electronic components through thin copper
 
 **Result** — We found **3,104 of 3,117 defective cells (99.58% recall)**. Of the 4,328 cells we flagged, **71.72% contained a defect (precision)**. Inspectors would still need to check 1,224 false alarms.
 
-![PCB inspection walkthrough showing a notch in a copper trace, six correct flags and one false alarm](reports/pcb-inspection.gif)
+![DeepPCB image 90100051. Compare a broken trace with the reference, follow it across the grid and check 12 flags against the labels.](reports/full-grid-inspection.gif)
 
 [Run the experiment](reports/precision_experiment.md) · [Benchmark the original model](BENCHMARK.md)
 
@@ -115,7 +115,7 @@ flowchart TD
 
 1. **How does a defect near a grid line count?**
 
-   A cell is defective if it contains the center of an annotated defect box or at least half its area. In the video, the model catches the notch in row 3, column 3. The flag directly below counts as a false alarm.
+   A cell is defective if it contains the center of an annotated defect box or at least half its area. In the animation, the gap sits on the boundary between rows 6 and 7 in column 4. The model flags both cells. Only row 6 contains the center of the defect box, and row 7 covers less than half the box, so the second flag counts as a false alarm.
 
 2. **Why include two difference maps?**
 
