@@ -40,22 +40,42 @@ We trained on **848 pairs**, chose the model and cutoff on **152 validation pair
 
 ## Decision FAQ
 
-**Why a binary CNN?** Reviewers need a location first. A single defect score per cell fits that task. The original model remains available for six-way defect classification.
+1. **Why a binary CNN?**
 
-**Why this model over the alternatives?** At 99.03% validation recall, whole-board training reached 73.95% precision. Overlapping windows with a tree classifier reached 62.01%, and averaging the grid and defect-center CNNs reached 69.05%.
+   Reviewers need a location first. A single defect score per cell fits that task. The original model remains available for six-way defect classification.
 
-**Why four channels and a smaller input?** Thresholding pixels above 127 suppresses small grayscale variations. The signed difference keeps the direction of change, and the absolute difference highlights either direction. Averaging 4×4 blocks cuts spatial work while keeping 16×16 samples per cell.
+2. **Why this model over the alternatives?**
 
-**Why five layers and 16 channels?** Five 3×3 filters in sequence see an 11×11 neighborhood. Sixteen channels keep the model small. Padding preserves alignment, batch normalization stabilizes activations, and ReLU lets layers learn nonlinear patterns.
+   At 99.03% validation recall, whole-board training reached 73.95% precision. Overlapping windows with a tree classifier reached 62.01%, and averaging the grid and defect-center CNNs reached 69.05%.
 
-**Why max pooling?** A 1×1 convolution combines features at each location. Taking the maximum across one cell preserves a small, strong signal that averaging could dilute.
+3. **Why four channels and a smaller input?**
 
-**Why weight defects 4×?** Only 5,740 of 84,800 training cells were defective. We trained against 1 for a defective cell and 0 for a clean cell. Weighted binary cross-entropy gives positive labels four times the weight.
+   Thresholding pixels above 127 suppresses small grayscale variations. The signed difference keeps the direction of change, and the absolute difference highlights either direction. Averaging 4×4 blocks cuts spatial work while keeping 16×16 samples per cell.
 
-**Why this training schedule?** AdamW adapts updates per weight. Cosine decay lowers the learning rate from 0.003 toward 0.0002 for smaller late updates. We used 24 epochs and batches of 16 as a fixed training budget. These settings, width and class weight were engineering choices without individual tuning studies.
+4. **Why five layers and 16 channels?**
 
-**Why rotate and flip?** Traces run in different directions. Training used quarter turns and random flips. At inference we average four aligned views to reduce sensitivity to orientation. This adds compute.
+   Five 3×3 filters in sequence see an 11×11 neighborhood. Sixteen channels keep the model small. Padding preserves alignment, batch normalization stabilizes activations, and ReLU lets layers learn nonlinear patterns.
 
-**Why a cutoff of −2.1384?** We chose the highest raw score threshold retaining at least 99% validation recall. The 99.58% test recall was an observed result. The original 0.245 cutoff uses a different score scale and a 20-to-1 miss cost.
+5. **Why max pooling?**
 
-**Why keep the default?** The FP32 experiment still needs latency measurements and fresh healthy boards and layouts. Repeated benchmark use limits how well the result predicts production performance.
+   A 1×1 convolution combines features at each location. Taking the maximum across one cell preserves a small, strong signal that averaging could dilute.
+
+6. **Why weight defects 4×?**
+
+   Only 5,740 of 84,800 training cells were defective. We trained against 1 for a defective cell and 0 for a clean cell. Weighted binary cross-entropy gives positive labels four times the weight.
+
+7. **Why this training schedule?**
+
+   AdamW adapts updates per weight. Cosine decay lowers the learning rate from 0.003 toward 0.0002 for smaller late updates. We used 24 epochs and batches of 16 as a fixed training budget. These settings, width and class weight were engineering choices without individual tuning studies.
+
+8. **Why rotate and flip?**
+
+   Traces run in different directions. Training used quarter turns and random flips. At inference we average four aligned views to reduce sensitivity to orientation. This adds compute.
+
+9. **Why a cutoff of −2.1384?**
+
+   We chose the highest raw score threshold retaining at least 99% validation recall. The 99.58% test recall was an observed result. The original 0.245 cutoff uses a different score scale and a 20-to-1 miss cost.
+
+10. **Why keep the default?**
+
+    The FP32 experiment still needs latency measurements and fresh healthy boards and layouts. Repeated benchmark use limits how well the result predicts production performance.
