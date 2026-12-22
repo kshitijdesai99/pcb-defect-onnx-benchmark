@@ -2,7 +2,9 @@
 
 Given a photo of a printed circuit board (PCB) and a matching defect-free reference, **where should an inspector look?** The model marks suspicious areas on a 10 × 10 grid. Under our review policy, one flagged cell is enough to send the board to a person.
 
-[Watch the 40-second inspection walkthrough (MP4)](reports/pcb-inspection.mp4) · [Run the experiment](reports/precision_experiment.md) · [Run the CPU benchmark](BENCHMARK.md)
+![PCB inspection walkthrough showing a notch in a copper trace, six correct flags and one false alarm](reports/pcb-inspection.gif)
+
+[Download the 40-second walkthrough (MP4)](reports/pcb-inspection.mp4?raw=1) · [Run the experiment](reports/precision_experiment.md) · [Run the CPU benchmark](BENCHMARK.md)
 
 ## From two images to 100 decisions
 
